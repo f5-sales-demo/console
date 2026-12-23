@@ -128,3 +128,56 @@ test("publishes structured route, screen, form, and workflow metadata", () => {
 	assert.ok(workflow.preconditions.includes("user_logged_in"));
 	assert.ok(workflow.definition.steps.length > 1);
 });
+
+test("publishes verified Support routes, controls and complete draft branch coverage", () => {
+	const form = catalog.forms.find(({ kind }) => kind === "customer_support").definition;
+	const requests = route(form.routes.requests);
+	const help = route(form.routes.get_help);
+	assert.equal(requests.evidence.direct.status, "page-rendered");
+	assert.equal(help.evidence.direct.status, "page-rendered");
+	assert.ok(requests.kinds.includes(form.resource));
+	const screens = catalog.screens.filter(screen => [requests.id, help.id].includes(screen.primary_route_id));
+	assert.equal(screens.length, 2);
+	assert.ok(screens.every(screen => screen.detail_route_id === null));
+	const tabs = catalog.controls.filter(control => control.parent.route_id === requests.id && control.type === "tab" && control.id.startsWith("support-tab-"));
+	assert.deepEqual(tabs.map(control => control.label), form.request_tabs);
+	assert.ok(tabs.every(control => control.destinations.direct === null));
+	for (const entry of form.drawer_entries) {
+		assert.ok(catalog.controls.some(control => control.label === entry.control && control.parent.label === entry.parent
+			&& control.modes.includes("direct")), entry.control);
+	}
+	assert.ok(catalog.controls.some(control => control.label === form.phone.control && control.parent.label === form.drawer));
+	for (const [label, destination] of [["Track Requests", requests], ["Get Help", help]]) {
+		assert.ok(catalog.controls.some(control => control.label === label && control.parent.label === "Support"
+			&& control.destinations.direct === destination.id), label);
+	}
+	assert.equal(form.workspaces.length, 22);
+	assert.equal(new Set(form.workspaces.map(workspace => workspace.label)).size, form.workspaces.length);
+	assert.deepEqual(form.workspaces.filter(workspace => workspace.namespace.rule === "omitted").map(workspace => workspace.label),
+		["Automation", "Other"]);
+	let namespaces = 0;
+	let workspaceBranches = 0;
+	for (const { namespace } of form.workspaces) {
+		assert.ok(["tenant", "fixed", "omitted"].includes(namespace.rule));
+		assert.ok(namespace.built_ins.every(value => ["system", "shared", "default"].includes(value)));
+		assert.equal(new Set(namespace.built_ins).size, namespace.built_ins.length);
+		assert.ok(Number.isSafeInteger(namespace.tenant_specific_count) && namespace.tenant_specific_count >= 0);
+		assert.equal(namespace.tenant_specific_count > 0, namespace.rule === "tenant");
+		const count = namespace.built_ins.length + namespace.tenant_specific_count;
+		assert.equal(count === 0, namespace.rule === "omitted");
+		namespaces += count;
+		workspaceBranches += Math.max(count, 1);
+	}
+	const topics = Object.values(form.types);
+	assert.deepEqual(topics.map(list => list.length), [8, 8, 5]);
+	assert.ok(topics.every(list => new Set(list).size === list.length));
+	assert.equal(namespaces, form.verification.workspace_namespace_choices);
+	const leafCount = workspaceBranches * topics.reduce((sum, list) => sum + list.length, 0);
+	assert.equal(leafCount, form.verification.workspace_namespace_type_topic_paths);
+	assert.deepEqual(form.priorities.map(priority => priority.value), ["PRIORITY_NORMAL", "PRIORITY_HIGH", "PRIORITY_URGENT"]);
+	assert.equal(leafCount * form.priorities.length, form.verification.priority_combinations);
+	assert.equal(new Set(form.timezones).size, form.timezones.length);
+	assert.deepEqual(form.verification.timezone_selections_by_layout, [form.timezones.length, form.timezones.length]);
+	assert.equal(form.verification.submit_activations, 0);
+	assert.equal(form.verification.support_writes, 0);
+});

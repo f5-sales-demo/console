@@ -8,7 +8,7 @@ import { load } from "js-yaml";
 import { identify, modes, normalize, routeParts, sha256, summarize, templateBindings, workspaceOf } from "./console-link-model.mjs";
 
 export const root = fileURLToPath(new URL("../", import.meta.url));
-export const version = "1.0.0";
+export const version = "1.1.0";
 const baselinePath = "vendor/console-links";
 const legacySource = "console-manifests";
 const json = (path) => JSON.parse(readFileSync(join(root, path), "utf8"));

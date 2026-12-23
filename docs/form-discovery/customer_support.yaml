@@ -1,0 +1,214 @@
+---
+resource: customer_support
+workspace: administration
+discovered_at: "2026-12-23"
+drawer: Contact Support
+routes:
+  requests: /web/workspaces/administration/support/requests
+  get_help: /web/workspaces/administration/support/get_help
+request_tabs: [Active, Closed, All]
+drawer_entries:
+  - {control: Contact Support, parent: Support}
+  - {control: Add Request, parent: Requests}
+  - {control: Create New Support Request, parent: Get Help}
+phone:
+  control: via Phone
+  dialog: Contact Us via Phone
+  links_observed: 5
+footer_buttons: [Cancel, Submit Request]
+verification:
+  browser_case_detail: fixture-unavailable
+  post_submit_controls: fixture-unavailable
+  attachment_upload: unverified
+  submit_activations: 0
+  support_writes: 0
+  workspace_namespace_choices: 311
+  workspace_namespace_type_topic_paths: 6573
+  priority_combinations: 19719
+  timezone_selections_by_layout: [71, 71]
+fields:
+  - {name: Workspace, widget: listbox, required: true}
+  - {name: Namespace, widget: listbox, required: true, condition: workspace namespace rule}
+  - {name: Type, widget: listbox, required: true}
+  - {name: Topic, widget: listbox, required: true, condition: Type selected}
+  - {name: Priority, widget: radio, required: true, condition: Topic selected}
+  - {name: Subject, widget: textbox, required: true, condition: Topic selected}
+  - {name: Product Data, widget: textarea, required: true, condition: Topic selected}
+  - {name: Timeline of Issue, widget: textbox, condition: Topic selected}
+  - {name: Issue is currently happening, widget: checkbox, condition: Topic selected}
+  - {name: Timezone, widget: listbox, condition: Topic selected}
+  - {name: Additional Details, widget: textarea, condition: Topic selected}
+defaults:
+  workspace: null
+  namespace: null
+  type: null
+  topic: null
+  priority: null
+  ongoing: false
+  timezone:
+    observed: "(GMT -5:00) US/Eastern - Eastern Standard Time"
+    clearable: true
+reset_behavior:
+  workspace: Clearing Workspace removes Namespace. Selecting a workspace starts with Namespace empty when that field appears.
+  type: Changing Type clears Topic. Clearing Type removes Topic and its dependent fields.
+  timezone: Clearing Timezone leaves it empty in the current layout.
+# "tenant" includes ordinary tenant namespaces and the listed built-ins.
+# "fixed" offers only the listed built-ins. "omitted" hides Namespace.
+workspaces:
+  - label: Administration
+    namespace: {rule: fixed, built_ins: [system], tenant_specific_count: 0}
+  - label: Application Traffic Insight
+    namespace: {rule: fixed, built_ins: [system], tenant_specific_count: 0}
+  - label: Audit Logs & Alerts
+    namespace: {rule: fixed, built_ins: [system], tenant_specific_count: 0}
+  - label: Bot and Risk Management
+    namespace: {rule: tenant, built_ins: [shared, default], tenant_specific_count: 41}
+  - label: Client-Side Defense
+    namespace: {rule: tenant, built_ins: [default], tenant_specific_count: 41}
+  - label: Content Delivery Network
+    namespace: {rule: tenant, built_ins: [default], tenant_specific_count: 41}
+  - label: Data Intelligence
+    namespace: {rule: fixed, built_ins: [system], tenant_specific_count: 0}
+  - label: Delegated Access
+    namespace: {rule: fixed, built_ins: [system], tenant_specific_count: 0}
+  - label: Distributed Apps
+    namespace: {rule: tenant, built_ins: [system, default], tenant_specific_count: 41}
+  - label: DNS Management
+    namespace: {rule: fixed, built_ins: [system], tenant_specific_count: 0}
+  - label: Mobile App Shield
+    namespace: {rule: fixed, built_ins: [system], tenant_specific_count: 0}
+  - label: Multi-Cloud App Connect
+    namespace: {rule: tenant, built_ins: [system, default], tenant_specific_count: 41}
+  - label: Multi-Cloud Network Connect
+    namespace: {rule: fixed, built_ins: [system], tenant_specific_count: 0}
+  - label: NGINX One
+    namespace: {rule: fixed, built_ins: [system], tenant_specific_count: 0}
+  - label: Observability
+    namespace: {rule: tenant, built_ins: [default], tenant_specific_count: 41}
+  - label: Routed DDoS
+    namespace: {rule: fixed, built_ins: [system], tenant_specific_count: 0}
+  - label: Shared Configuration
+    namespace: {rule: fixed, built_ins: [shared], tenant_specific_count: 0}
+  - label: Usage & Billing
+    namespace: {rule: fixed, built_ins: [system], tenant_specific_count: 0}
+  - label: Web App & API Protection
+    namespace: {rule: tenant, built_ins: [system, default], tenant_specific_count: 41}
+  - label: Web App Scanning
+    namespace: {rule: fixed, built_ins: [system], tenant_specific_count: 0}
+  - label: Automation
+    namespace: {rule: omitted, built_ins: [], tenant_specific_count: 0}
+  - label: Other
+    namespace: {rule: omitted, built_ins: [], tenant_specific_count: 0}
+types:
+  Account Support:
+    - Access Request
+    - Account / IAM
+    - Billing
+    - Billing Plan Change
+    - Public IP
+    - Quota Increase
+    - Return Merchandise Authorization
+    - Other
+  Technical Support:
+    - Configuration Changes
+    - Error Message
+    - New Configuration
+    - Product Question
+    - Troubleshooting
+    - Delegated Domain migration
+    - Terraform Provider
+    - Other
+  Incident Support:
+    - Latency
+    - Performance Degradation
+    - Partial Outage
+    - Complete Outage
+    - Other
+priorities:
+  - {value: PRIORITY_NORMAL, label: Normal}
+  - {value: PRIORITY_HIGH, label: High (issue affects my day-to-day work)}
+  - {value: PRIORITY_URGENT, label: Urgent (issue affects core performance of my business)}
+timezones:
+  - "(GMT -12:00) GMT-12:00"
+  - "(GMT -11:00) GMT-11:00"
+  - "(GMT -11:00) US/Samoa - Samoa Standard Time"
+  - "(GMT -10:00) HST - Hawaii Standard Time"
+  - "(GMT -10:00) US/Hawaii - Hawaii Standard Time"
+  - "(GMT -9:00) US/Alaska - Alaska Standard Time"
+  - "(GMT -9:00) GMT-09:00"
+  - "(GMT -8:00) GMT-08:00"
+  - "(GMT -8:00) US/Pacific - Pacific Standard Time"
+  - "(GMT -7:00) MST - Mountain Standard Time"
+  - "(GMT -7:00) US/Arizona - Mountain Standard Time"
+  - "(GMT -6:00) US/Central - Central Standard Time"
+  - "(GMT -6:00) GMT-06:00"
+  - "(GMT -5:00) US/Eastern - Eastern Standard Time"
+  - "(GMT -5:00) EST - Eastern Standard Time"
+  - "(GMT -5:00) GMT-05:00"
+  - "(GMT -4:00) GMT-04:00"
+  - "(GMT -3:30) CNT - Newfoundland Standard Time"
+  - "(GMT -3:00) GMT-03:00"
+  - "(GMT -2:00) GMT-02:00"
+  - "(GMT -1:00) GMT-01:00"
+  - "(GMT 0:00) Greenwich Mean Time"
+  - "(GMT 0:00) WET - Western European Time"
+  - "(GMT 0:00) Greenwich - Greenwich Mean Time"
+  - "(GMT 0:00) GB - Greenwich Mean Time"
+  - "(GMT 0:00) Iceland - Greenwich Mean Time"
+  - "(GMT 0:00) GMT - Greenwich Mean Time"
+  - "(GMT 0:00) GB-Eire - Greenwich Mean Time"
+  - "(GMT 0:00) Eire - Greenwich Mean Time"
+  - "(GMT +1:00) ECT - Central European Time"
+  - "(GMT +1:00) GMT+01:00"
+  - "(GMT +1:00) MET - Middle Europe Time"
+  - "(GMT +2:00) ART - Eastern European Time"
+  - "(GMT +2:00) GMT+02:00"
+  - "(GMT +2:00) Asia/Amman - Eastern European Time"
+  - "(GMT +2:00) Libya - Eastern European Time"
+  - "(GMT +2:00) EET - Eastern European Time"
+  - "(GMT +2:00) Israel - Israel Standard Time"
+  - "(GMT +2:00) Egypt - Eastern European Time"
+  - "(GMT +3:00) Turkey - Eastern European Time"
+  - "(GMT +3:00) Asia/Qatar - Arabia Standard Time"
+  - "(GMT +3:00) W-SU - Moscow Standard Time"
+  - "(GMT +3:00) GMT+03:00"
+  - "(GMT +3:30) Iran - Iran Standard Time"
+  - "(GMT +4:00) Asia/Dubai - Gulf Standard Time"
+  - "(GMT +4:00) GMT+04:00"
+  - "(GMT +4:30) Asia/Kabul - Afghanistan Time"
+  - "(GMT +5:00) PLT - Pakistan Time"
+  - "(GMT +5:00) GMT+05:00"
+  - "(GMT +5:30) IST - India Standard Time"
+  - "(GMT +6:00) GMT+06:00"
+  - "(GMT +6:00) Asia/Dacca - Bangladesh Time"
+  - "(GMT +7:00) VST - Indochina Time"
+  - "(GMT +7:00) GMT+07:00"
+  - "(GMT +8:00) Singapore - Singapore Time"
+  - "(GMT +8:00) GMT+08:00"
+  - "(GMT +8:00) Hongkong - Hong Kong Time"
+  - "(GMT +8:00) CTT - China Standard Time"
+  - "(GMT +9:00) Asia/Seoul - Korea Standard Time"
+  - "(GMT +9:00) Asia/Tokyo - Japan Standard Time"
+  - "(GMT +9:00) GMT+09:00"
+  - "(GMT +9:30) ACT - Australian Central Standard Time (Northern Territory)"
+  - "(GMT +10:00) AET - Australian Eastern Daylight Time (New South Wales)"
+  - "(GMT +10:00) GMT+10:00"
+  - "(GMT +11:00) GMT+11:00"
+  - "(GMT +12:00) Kwajalein - Marshall Islands Time"
+  - "(GMT +12:00) GMT+12:00"
+  - "(GMT +12:00) NST - New Zealand Daylight Time"
+  - "(GMT +12:45) NZ-CHAT - Chatham Daylight Time"
+  - "(GMT +13:00) GMT+13:00"
+  - "(GMT +14:00) GMT+14:00"
+attachments:
+  total_mb: 25
+  advertised_formats: [JPG, PNG, BZ2, ZIP, TAR, PCAP, HTML, XLSX, CSV, JS, JSON, MSG, 7Z, GZ, DOCX, LOG, RTF, PDF, TXT]
+  input_accept: [.txt, .log, .pdf, .jpg, .jpeg, .png, .pcap, .htm, .html, .json, .js, .msg, .doc, .docx, .xls, .xlsx, .csv, .rtf,
+    .bz2, .zip, .7z, .gz, .tar, .tar.gz, .tgz, image/jpeg, image/jpg, image/png, text/plain, application/pdf, text/csv, text/html,
+    text/rtf, application/rtf, application/json, text/javascript, application/javascript, application/x-javascript,
+    application/vnd.tcpdump.pcap, application/pcap, application/x-pcap, application/vnd.ms-excel,
+    application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/msword,
+    application/vnd.openxmlformats-officedocument.wordprocessingml.document, application/vnd.ms-outlook, application/zip,
+    application/x-zip, application/x-zip-compressed, application/x-bzip2, application/x-bz2, application/bzip2, application/x-bzip,
+    application/x-tar, application/tar+gzip, application/gzip, application/x-gzip, application/x-7z-compressed,
+    application/x-7zip-compressed, application/octet-stream]

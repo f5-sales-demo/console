@@ -1,0 +1,23 @@
+---
+schema: "urn:xcsh:console:route:v1"
+id: support-get-help
+label: Get Help
+route:
+  pattern: /web/workspaces/administration/support/get_help
+  supports_direct_link: true
+  breadcrumbs: [Administration, Support, Get Help]
+context:
+  requires_login: true
+  requires_namespace: false
+  workspace: administration
+screen:
+  type: dashboard
+  description: Administration support landing page.
+  controls:
+    - {id: new-support-request, type: button, label: Create New Support Request}
+metadata:
+  confidence: validated
+  discovered_at: "2026-12-23"
+  console_version: "unreported"
+  validated_at: "2026-12-23"
+  notes: Create New Support Request opens the Contact Support drawer.

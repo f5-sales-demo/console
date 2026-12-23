@@ -2,7 +2,7 @@
 title: Query the unified catalog
 ---
 
-The [release manifest](https://github.com/f5-sales-demo/console/releases/download/catalog-v1.0.0/manifest.json)
+The [release manifest](https://github.com/f5-sales-demo/console/releases/download/catalog-v1.1.0/manifest.json)
 records the Console release commit, the audited input revisions, and the SHA-256 and byte count
 of the JSON, self-contained schema, and generated workspace guide. Referenced source files
 resolve from the root of the Console checkout at that commit.

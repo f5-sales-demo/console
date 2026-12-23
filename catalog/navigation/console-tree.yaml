@@ -80,6 +80,19 @@ tree:
         route: "/web/namespaces"
         route_file: "routes/administration/namespaces.yaml"
 
+
+      - id: "support"
+        label: "Support"
+        children:
+          - id: "get-help"
+            label: "Get Help"
+            route: "/web/workspaces/administration/support/get_help"
+            route_file: "routes/administration/support-get-help.yaml"
+          - id: "requests"
+            label: "Requests"
+            route: "/web/workspaces/administration/support/requests"
+            route_file: "routes/administration/support-requests.yaml"
+
 metadata:
   confidence: "validated"
   validated_at: "2026-06-15"
