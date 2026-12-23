@@ -1,0 +1,10 @@
+{
+  "repository": "f5-sales-demo/console-link-catalog",
+  "revision": "3f52575e2d0f79c9b5cd51e0b4e6d2316fb47aba",
+  "console_revision": "9e0302785d8c5e085ed9442689493e59e45f0c9c",
+  "files": {
+    "catalog.json": "3611cd4e7d402b080bc935466331a465e29fcb54a95e46a438e5b4a74f3abba4",
+    "catalog.schema.json": "45a874ba49eebff889937653585ed52bf86e6a8d1073be964251bcbfdbb42f8f",
+    "LICENSE": "23a395acb96332e2f50499df014df71a2432dc4814f89521dfdd05b5b96f6a4e"
+  }
+}
