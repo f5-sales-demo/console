@@ -1,0 +1,1349 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/f5-sales-demo/console/releases/download/catalog-v1.0.0/catalog.schema.json",
+  "title": "F5 Distributed Cloud Console Catalog 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "inventory_date",
+    "provenance",
+    "console_bases",
+    "sources",
+    "workspaces",
+    "controls",
+    "routes",
+    "original_rows",
+    "corrected_rows",
+    "corrections",
+    "list_only_scopes",
+    "observations",
+    "relationships",
+    "resources",
+    "screens",
+    "workflows",
+    "forms",
+    "bindings",
+    "snapshots",
+    "pinned_template_count",
+    "source_exceptions"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "./catalog.schema.json"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "inventory_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "revision", "console_revision", "files"],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "console_revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "files": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["catalog.json", "catalog.schema.json", "LICENSE"],
+          "properties": {
+            "catalog.json": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "catalog.schema.json": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "LICENSE": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        }
+      }
+    },
+    "console_bases": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["direct", "managed_support"],
+      "properties": {
+        "direct": {
+          "type": "string",
+          "minLength": 1
+        },
+        "managed_support": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "workspaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "tile_control_id"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tile_control_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "controls": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/control"
+      }
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/route"
+      }
+    },
+    "original_rows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/kbRow"
+      }
+    },
+    "corrected_rows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/kbRow"
+      }
+    },
+    "corrections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/correction"
+      }
+    },
+    "list_only_scopes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "scope"],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/observation"
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relationship"
+      }
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resource"
+      }
+    },
+    "screens": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/screen"
+      }
+    },
+    "workflows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/workflow"
+      }
+    },
+    "forms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "kind", "definition"],
+        "properties": {
+          "file": {
+            "type": "string",
+            "pattern": "^(?:catalog|docs)/[A-Za-z0-9_./-]+$"
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "definition": {
+            "$ref": "#/$defs/discoveredForm"
+          }
+        }
+      }
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "resource_id", "definition"],
+        "properties": {
+          "file": {
+            "type": "string",
+            "pattern": "^(?:catalog|docs)/[A-Za-z0-9_./-]+$"
+          },
+          "resource_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "definition": {
+            "$ref": "#/$defs/apiFieldBinding"
+          }
+        }
+      }
+    },
+    "snapshots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file"],
+        "properties": {
+          "file": {
+            "type": "string",
+            "pattern": "^(?:catalog|docs)/[A-Za-z0-9_./-]+$"
+          }
+        }
+      }
+    },
+    "pinned_template_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source_exceptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["resource_id", "reason"],
+        "properties": {
+          "resource_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "description"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "tag": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "kbRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "workspace",
+        "url_template",
+        "page_type",
+        "console_kind",
+        "kind",
+        "list_path",
+        "namespace_scope",
+        "matrix_params",
+        "params_verified",
+        "support_access",
+        "source",
+        "route_id"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "workspace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url_template": {
+          "type": "string",
+          "pattern": "^/web/[^\\s]+$"
+        },
+        "page_type": {
+          "enum": [
+            "config",
+            "detail",
+            "list",
+            "logs",
+            "monitoring",
+            "notifications",
+            "overview",
+            "prefix",
+            "dashboard",
+            "form",
+            "settings"
+          ]
+        },
+        "console_kind": {
+          "type": ["string", "null"]
+        },
+        "kind": {
+          "type": ["string", "null"]
+        },
+        "list_path": {
+          "type": ["string", "null"]
+        },
+        "namespace_scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "matrix_params": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "params_verified": {
+          "type": "boolean"
+        },
+        "support_access": {
+          "type": ["string", "null"]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "route_id": {
+          "type": "string",
+          "pattern": "^route-[a-f0-9]{20}$"
+        }
+      }
+    },
+    "route": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "template",
+        "workspace",
+        "page_types",
+        "kinds",
+        "labels",
+        "object_view",
+        "matrix",
+        "assertions",
+        "evidence",
+        "bindings"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^route-[a-f0-9]{20}$"
+        },
+        "template": {
+          "type": "string",
+          "pattern": "^/web/[^\\s]+$"
+        },
+        "workspace": {
+          "type": ["string", "null"]
+        },
+        "page_types": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "config",
+              "detail",
+              "list",
+              "logs",
+              "monitoring",
+              "notifications",
+              "overview",
+              "prefix",
+              "dashboard",
+              "form",
+              "settings"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "kinds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "object_view": {
+          "type": "boolean"
+        },
+        "matrix": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["direct", "managed_support"],
+          "properties": {
+            "direct": {
+              "type": "array",
+              "items": {
+                "enum": ["dateTime", "logsFilter"]
+              },
+              "uniqueItems": true
+            },
+            "managed_support": {
+              "type": "array",
+              "items": {
+                "enum": ["dateTime", "logsFilter"]
+              },
+              "uniqueItems": true
+            }
+          }
+        },
+        "assertions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source", "file", "field", "template", "label"],
+            "properties": {
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "file": {
+                "type": "string",
+                "pattern": "^(?:catalog|docs)/[A-Za-z0-9_./-]+$"
+              },
+              "field": {
+                "type": "string",
+                "minLength": 1
+              },
+              "template": {
+                "type": "string",
+                "pattern": "^/web/[^\\s]+$"
+              },
+              "label": {
+                "type": ["string", "null"]
+              }
+            }
+          }
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["direct", "managed_support"],
+          "properties": {
+            "direct": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["status", "observation_ids"],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "untested",
+                    "withheld",
+                    "removed",
+                    "conflicting",
+                    "subject-verified",
+                    "redirect",
+                    "subject-unconfirmed",
+                    "page-rendered-subject-untested",
+                    "page-rendered",
+                    "unavailable",
+                    "fixture-unavailable",
+                    "inconclusive"
+                  ]
+                },
+                "observation_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                }
+              }
+            },
+            "managed_support": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["status", "observation_ids"],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "untested",
+                    "withheld",
+                    "removed",
+                    "conflicting",
+                    "subject-verified",
+                    "redirect",
+                    "subject-unconfirmed",
+                    "page-rendered-subject-untested",
+                    "page-rendered",
+                    "unavailable",
+                    "fixture-unavailable",
+                    "inconclusive"
+                  ]
+                },
+                "observation_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                }
+              }
+            }
+          }
+        },
+        "bindings": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["page_namespace", "object_namespace", "object_name", "object_kind"],
+          "properties": {
+            "page_namespace": {
+              "$ref": "#/$defs/routeBinding"
+            },
+            "object_namespace": {
+              "$ref": "#/$defs/routeBinding"
+            },
+            "object_name": {
+              "$ref": "#/$defs/routeBinding"
+            },
+            "object_kind": {
+              "type": ["string", "null"]
+            }
+          }
+        }
+      }
+    },
+    "control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "workspace", "type", "modes", "destinations", "parent"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workspace": {
+          "type": ["string", "null"]
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modes": {
+          "type": "array",
+          "items": {
+            "enum": ["direct", "managed_support"]
+          },
+          "uniqueItems": true
+        },
+        "destinations": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["direct", "managed_support"],
+          "properties": {
+            "direct": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^route-[a-f0-9]{20}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "managed_support": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^route-[a-f0-9]{20}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "parent": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "label": {
+              "type": ["string", "null"]
+            },
+            "control_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "route_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^route-[a-f0-9]{20}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^(?:catalog|docs)/[A-Za-z0-9_./-]+$"
+        },
+        "screen_file": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(?:catalog|docs)/[A-Za-z0-9_./-]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_destination": {
+          "type": ["string", "null"]
+        },
+        "route_prefix": {
+          "type": ["string", "null"]
+        },
+        "menu_path": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "string"
+          }
+        },
+        "note": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "correction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "original_row_id",
+        "corrected_row_id",
+        "disposition",
+        "reason",
+        "parent_list_row_id",
+        "original_route_id",
+        "follow_up_observation_id",
+        "changed_fields",
+        "source",
+        "corrected_route_id",
+        "parent_list_route_id"
+      ],
+      "properties": {
+        "original_row_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "corrected_row_id": {
+          "type": ["integer", "null"]
+        },
+        "disposition": {
+          "enum": ["changed", "removed", "withheld"]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parent_list_row_id": {
+          "type": ["integer", "null"]
+        },
+        "original_route_id": {
+          "type": "string",
+          "pattern": "^route-[a-f0-9]{20}$"
+        },
+        "follow_up_observation_id": {
+          "type": ["string", "null"]
+        },
+        "changed_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "corrected_route_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^route-[a-f0-9]{20}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parent_list_route_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^route-[a-f0-9]{20}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source",
+        "mode",
+        "scope",
+        "status",
+        "route_id",
+        "control_id",
+        "destination_route_id",
+        "ref",
+        "context",
+        "summary",
+        "details"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "enum": ["direct", "managed_support"]
+        },
+        "scope": {
+          "enum": ["page", "object-subject", "control", "spot-check", "api-list"]
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "route_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^route-[a-f0-9]{20}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "control_id": {
+          "type": ["string", "null"]
+        },
+        "destination_route_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^route-[a-f0-9]{20}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ref": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["collection", "record_id"],
+          "properties": {
+            "collection": {
+              "type": "string",
+              "minLength": 1
+            },
+            "record_id": {
+              "type": ["string", "integer"]
+            }
+          }
+        },
+        "context": {
+          "type": ["string", "null"]
+        },
+        "summary": {
+          "type": ["string", "null"]
+        },
+        "details": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "outcome": {
+              "type": "string"
+            },
+            "discovery": {
+              "type": "string"
+            },
+            "fixture_kind": {
+              "type": ["string", "null"]
+            },
+            "fixture_scope": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            },
+            "expected": {
+              "type": "string"
+            },
+            "http_status": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 599
+            }
+          }
+        }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "from", "to", "mode", "evidence_ids"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "corrected-template",
+            "fallback-list",
+            "matrix-state-of",
+            "monitoring-list-candidate",
+            "overlay-on",
+            "redirect",
+            "screen-detail",
+            "tab-destination"
+          ]
+        },
+        "from": {
+          "type": "string",
+          "pattern": "^route-[a-f0-9]{20}$"
+        },
+        "to": {
+          "type": "string",
+          "pattern": "^route-[a-f0-9]{20}$"
+        },
+        "mode": {
+          "enum": ["direct", "managed_support", null]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "key",
+        "file",
+        "label",
+        "kind",
+        "primary_route_id",
+        "form_files",
+        "binding_files",
+        "review_candidates",
+        "route_links",
+        "definition"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^(?:catalog|docs)/[A-Za-z0-9_./-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primary_route_id": {
+          "type": "string",
+          "pattern": "^route-[a-f0-9]{20}$"
+        },
+        "form_files": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:catalog|docs)/[A-Za-z0-9_./-]+$"
+          },
+          "uniqueItems": true
+        },
+        "binding_files": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:catalog|docs)/[A-Za-z0-9_./-]+$"
+          },
+          "uniqueItems": true
+        },
+        "review_candidates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["corrected_row_id", "route_id"],
+            "properties": {
+              "corrected_row_id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "route_id": {
+                "type": "string",
+                "pattern": "^route-[a-f0-9]{20}$"
+              }
+            }
+          }
+        },
+        "route_links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["route_id", "relation"],
+            "properties": {
+              "route_id": {
+                "type": "string",
+                "pattern": "^route-[a-f0-9]{20}$"
+              },
+              "relation": {
+                "enum": ["primary", "historical-screen-detail", "overlay-on-primary"]
+              }
+            }
+          }
+        },
+        "definition": {
+          "$ref": "resource.schema.json"
+        }
+      }
+    },
+    "screen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "key",
+        "file",
+        "label",
+        "primary_route_id",
+        "detail_route_id",
+        "resource_id",
+        "operations",
+        "definition"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^(?:catalog|docs)/[A-Za-z0-9_./-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primary_route_id": {
+          "type": "string",
+          "pattern": "^route-[a-f0-9]{20}$"
+        },
+        "detail_route_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^route-[a-f0-9]{20}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "resource_id": {
+          "type": ["string", "null"]
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "inline", "workflow_file"],
+            "properties": {
+              "type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "inline": {
+                "type": "boolean"
+              },
+              "workflow_file": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^(?:catalog|docs)/[A-Za-z0-9_./-]+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "definition": {
+          "$ref": "route.schema.json"
+        }
+      }
+    },
+    "workflow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "key",
+        "file",
+        "label",
+        "resource_ids",
+        "operation",
+        "confidence",
+        "parameters",
+        "preconditions",
+        "postconditions",
+        "metadata",
+        "definition"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^(?:catalog|docs)/[A-Za-z0-9_./-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resource_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "operation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confidence": {
+          "type": ["string", "null"]
+        },
+        "parameters": {
+          "$ref": "workflow.schema.json#/properties/params"
+        },
+        "preconditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "postconditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "metadata": {
+          "$ref": "workflow.schema.json#/properties/metadata"
+        },
+        "definition": {
+          "$ref": "workflow.schema.json"
+        }
+      }
+    },
+    "routeBinding": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": {
+            "type": {
+              "const": "absent"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "value"],
+          "properties": {
+            "type": {
+              "const": "fixed"
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "parameter"],
+          "properties": {
+            "type": {
+              "const": "parameter"
+            },
+            "parameter": {
+              "enum": ["namespace", "object_namespace", "name"]
+            }
+          }
+        }
+      ]
+    },
+    "discoveredForm": {
+      "type": "object",
+      "required": ["resource"],
+      "properties": {
+        "resource": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workspace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "route": {
+          "type": "string",
+          "minLength": 1
+        },
+        "namespace_scoped": {
+          "type": "boolean"
+        },
+        "add_action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "form_tabs": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "footer_buttons": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "sections": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "apiFieldBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resource", "api_kind", "api_schema", "total_api_properties", "sections"],
+      "properties": {
+        "resource": {
+          "type": "string",
+          "minLength": 1
+        },
+        "api_kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "api_schema": {
+          "type": "string",
+          "minLength": 1
+        },
+        "total_api_properties": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sections": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

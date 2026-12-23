@@ -1,0 +1,1365 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/f5-sales-demo/console-link-catalog/main/corpus/catalog.schema.json",
+  "title": "Console Link Catalog 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "inventory_date",
+    "console_bases",
+    "sources",
+    "workspaces",
+    "original_rows",
+    "corrected_rows",
+    "row_changes",
+    "list_only_scopes",
+    "route_ledger",
+    "aliases",
+    "navigation",
+    "tab_checks",
+    "panels",
+    "follow_up",
+    "spot_checks",
+    "managed_list_checks",
+    "console_crosswalk"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "./catalog.schema.json"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "inventory_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "console_bases": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "direct",
+        "managed_support"
+      ],
+      "properties": {
+        "direct": {
+          "const": "https://{tenant}.console.ves.volterra.io"
+        },
+        "managed_support": {
+          "const": "https://{support-tenant}.console.ves.volterra.io/managed_tenant/{tenant}"
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "workspaces": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/workspace"
+      }
+    },
+    "original_rows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/kbRow"
+      }
+    },
+    "corrected_rows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/kbRow"
+      }
+    },
+    "row_changes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rowChange"
+      }
+    },
+    "list_only_scopes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "scope"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]+$"
+          },
+          "scope": {
+            "enum": [
+              "system",
+              "shared",
+              "app"
+            ]
+          }
+        }
+      }
+    },
+    "route_ledger": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/routeObservation"
+      }
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/alias"
+      }
+    },
+    "navigation": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/navigationEntry"
+      }
+    },
+    "tab_checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/tabCheck"
+      }
+    },
+    "panels": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/panelControl"
+      }
+    },
+    "follow_up": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fixtureCheck"
+      }
+    },
+    "spot_checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/spotCheck"
+      }
+    },
+    "managed_list_checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/managedListCheck"
+      }
+    },
+    "console_crosswalk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "revision",
+        "navigation",
+        "routes",
+        "resources"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "format": "uri"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "navigation": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/consoleNavigation"
+          }
+        },
+        "routes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/consoleRoute"
+          }
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/consoleResource"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "routeTemplate": {
+      "type": "string",
+      "pattern": "^/web/[A-Za-z0-9_.{}()/;=,:~-]+$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "tag": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "workspace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slug",
+        "label",
+        "tile_landings"
+      ],
+      "properties": {
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tile_landings": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "direct",
+            "managed_support"
+          ],
+          "properties": {
+            "direct": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/routeTemplate"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "managed_support": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/routeTemplate"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "kbRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "workspace",
+        "url_template",
+        "page_type",
+        "console_kind",
+        "kind",
+        "list_path",
+        "namespace_scope",
+        "matrix_params",
+        "params_verified",
+        "support_access",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "workspace": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "url_template": {
+          "$ref": "#/$defs/routeTemplate"
+        },
+        "page_type": {
+          "enum": [
+            "list",
+            "monitoring",
+            "logs",
+            "overview",
+            "notifications",
+            "config"
+          ]
+        },
+        "console_kind": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "list_path": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^/api/[A-Za-z0-9_/{}-]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "namespace_scope": {
+          "enum": [
+            "any",
+            "none",
+            "system",
+            "shared"
+          ]
+        },
+        "matrix_params": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "dateTime",
+                  "logsFilter"
+                ]
+              },
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "params_verified": {
+          "type": "boolean"
+        },
+        "support_access": {
+          "enum": [
+            "allowed",
+            "denied",
+            "untested",
+            null
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "rowChange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "original_row_id",
+        "corrected_row_id",
+        "disposition",
+        "reason",
+        "parent_list_row_id",
+        "original_route_id",
+        "follow_up_observation_id",
+        "changed_fields",
+        "source"
+      ],
+      "properties": {
+        "original_row_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "corrected_row_id": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "disposition": {
+          "enum": [
+            "changed",
+            "removed",
+            "withheld"
+          ]
+        },
+        "reason": {
+          "enum": [
+            "hardware-subject-scope",
+            "cloud-credentials-qualified",
+            "list-landing-confirmed",
+            "alternate-editor-confirmed",
+            "cloud-user-account-page-not-found",
+            "namespace-is-list-context",
+            "managed-editor-subject-unconfirmed"
+          ]
+        },
+        "parent_list_row_id": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "original_route_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^route-[a-f0-9]{20}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "follow_up_observation_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^follow-up-[a-f0-9]{20}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "changed_fields": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "id",
+              "workspace",
+              "url_template",
+              "page_type",
+              "console_kind",
+              "kind",
+              "list_path",
+              "namespace_scope",
+              "matrix_params",
+              "params_verified",
+              "support_access",
+              "source"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        }
+      }
+    },
+    "routeObservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "workspace",
+        "url_template",
+        "original_row_ids",
+        "discovery",
+        "source",
+        "direct",
+        "managed_support"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^route-[a-f0-9]{20}$"
+        },
+        "workspace": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "url_template": {
+          "$ref": "#/$defs/routeTemplate"
+        },
+        "original_row_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "uniqueItems": true
+        },
+        "discovery": {
+          "enum": [
+            "prior-fresh-navigation",
+            "pinned-template"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "direct": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "destination"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "rendered-content",
+                "fixture-unavailable",
+                "redirect",
+                "outside-survey",
+                "object-view-verified",
+                "feature-unavailable",
+                "page-not-found",
+                "drawer-without-verified-subject",
+                "workspace-home",
+                "drawer-closed-on-landing"
+              ]
+            },
+            "destination": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/routeTemplate"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "managed_support": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "destination"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "rendered-content",
+                "fixture-unavailable",
+                "redirect",
+                "outside-survey",
+                "object-view-verified",
+                "feature-unavailable",
+                "page-not-found",
+                "drawer-without-verified-subject",
+                "workspace-home",
+                "drawer-closed-on-landing"
+              ]
+            },
+            "destination": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/routeTemplate"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "alias": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "route_id",
+        "mode",
+        "destination",
+        "destination_route_id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^alias-[a-f0-9]{20}$"
+        },
+        "route_id": {
+          "type": "string",
+          "pattern": "^route-[a-f0-9]{20}$"
+        },
+        "mode": {
+          "enum": [
+            "direct",
+            "managed_support"
+          ]
+        },
+        "destination": {
+          "$ref": "#/$defs/routeTemplate"
+        },
+        "destination_route_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^route-[a-f0-9]{20}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "navigationEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "mode",
+        "workspace",
+        "role",
+        "parent",
+        "label",
+        "url_template",
+        "route_id",
+        "original_row_ids",
+        "evidence",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^nav-[a-f0-9]{20}$"
+        },
+        "mode": {
+          "enum": [
+            "direct",
+            "managed_support"
+          ]
+        },
+        "workspace": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "role": {
+          "enum": [
+            "link",
+            "tab"
+          ]
+        },
+        "parent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url_template": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/routeTemplate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "route_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^route-[a-f0-9]{20}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "original_row_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "uniqueItems": true
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        }
+      }
+    },
+    "tabCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "workspace",
+        "parent_template",
+        "parent_route_id",
+        "label",
+        "source",
+        "direct",
+        "managed_support"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^tab-[a-f0-9]{20}$"
+        },
+        "workspace": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "parent_template": {
+          "$ref": "#/$defs/routeTemplate"
+        },
+        "parent_route_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^route-[a-f0-9]{20}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "direct": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "destination"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "not-recorded",
+                "same-route-control-exercised",
+                "selected-on-landing",
+                "navigation-observed"
+              ]
+            },
+            "destination": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/routeTemplate"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "managed_support": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "destination"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "not-recorded",
+                "same-route-control-exercised",
+                "selected-on-landing",
+                "navigation-observed"
+              ]
+            },
+            "destination": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/routeTemplate"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "panelControl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "workspace",
+        "panel",
+        "role",
+        "label",
+        "url_template",
+        "route_id",
+        "evidence",
+        "modes",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^panel-[a-f0-9]{20}$"
+        },
+        "workspace": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "panel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "enum": [
+            "link",
+            "tab"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url_template": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/routeTemplate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "route_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^route-[a-f0-9]{20}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "direct",
+              "managed_support"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        }
+      }
+    },
+    "fixtureCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "original_row_id",
+        "workspace",
+        "fixture_kind",
+        "fixture_scope",
+        "source",
+        "direct",
+        "managed_support"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^follow-up-[a-f0-9]{20}$"
+        },
+        "original_row_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "workspace": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "fixture_kind": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fixture_scope": {
+          "enum": [
+            "app",
+            "none",
+            "system",
+            "shared",
+            "ce"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "direct": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "context",
+            "note"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "read-only-object-view-verified",
+                "no-compatible-fixture-found",
+                "drawer-subject-unconfirmed",
+                "object-destination-verified",
+                "kb-namespace-overlay-review",
+                "browser-landing-inconclusive",
+                "outside-follow-up",
+                "page-not-found-with-compatible-fixture",
+                "route-rendered-without-confirmed-subject",
+                "redirect-without-confirmed-subject",
+                "managed-list-api-denial-confirmed"
+              ]
+            },
+            "context": {
+              "enum": [
+                "primary",
+                "demo",
+                null
+              ]
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "managed_support": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "context",
+            "note"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "read-only-object-view-verified",
+                "no-compatible-fixture-found",
+                "drawer-subject-unconfirmed",
+                "object-destination-verified",
+                "kb-namespace-overlay-review",
+                "browser-landing-inconclusive",
+                "outside-follow-up",
+                "page-not-found-with-compatible-fixture",
+                "route-rendered-without-confirmed-subject",
+                "redirect-without-confirmed-subject",
+                "managed-list-api-denial-confirmed"
+              ]
+            },
+            "context": {
+              "enum": [
+                "primary",
+                "demo",
+                null
+              ]
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "spotCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "expected",
+        "source",
+        "direct",
+        "managed_support"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^spot-[a-f0-9]{20}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "direct": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "evidence",
+            "url_template"
+          ],
+          "properties": {
+            "evidence": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url_template": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/routeTemplate"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "managed_support": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "evidence",
+            "url_template"
+          ],
+          "properties": {
+            "evidence": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url_template": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/routeTemplate"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "managedListCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "original_row_id",
+        "primary_http_status",
+        "demo_http_status",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^managed-list-[a-f0-9]{20}$"
+        },
+        "original_row_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "primary_http_status": {
+          "enum": [
+            200,
+            403
+          ]
+        },
+        "demo_http_status": {
+          "enum": [
+            200,
+            403
+          ]
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        }
+      }
+    },
+    "consoleMatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url_template",
+        "route_id",
+        "original_row_ids",
+        "corrected_row_ids"
+      ],
+      "properties": {
+        "url_template": {
+          "$ref": "#/$defs/routeTemplate"
+        },
+        "route_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^route-[a-f0-9]{20}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "original_row_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "uniqueItems": true
+        },
+        "corrected_row_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "consoleNavigation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node_path",
+        "label",
+        "file",
+        "relation",
+        "match",
+        "route_file"
+      ],
+      "properties": {
+        "node_path": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^catalog/[a-z0-9_/-]+\\.yaml$"
+        },
+        "relation": {
+          "enum": [
+            "route",
+            "prefix",
+            "group"
+          ]
+        },
+        "match": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/consoleMatch"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "route_file": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^catalog/[a-z0-9_/-]+\\.yaml$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "consoleRoute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "console_id",
+        "file",
+        "resource_id",
+        "primary_match",
+        "detail_match"
+      ],
+      "properties": {
+        "console_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^catalog/[a-z0-9_/-]+\\.yaml$"
+        },
+        "resource_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "primary_match": {
+          "$ref": "#/$defs/consoleMatch"
+        },
+        "detail_match": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/consoleMatch"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "consoleResource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "console_id",
+        "file",
+        "kind",
+        "match",
+        "same_kind_corrected_row_ids"
+      ],
+      "properties": {
+        "console_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^catalog/[a-z0-9_/-]+\\.yaml$"
+        },
+        "kind": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]+$"
+        },
+        "match": {
+          "$ref": "#/$defs/consoleMatch"
+        },
+        "same_kind_corrected_row_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}
