@@ -11,9 +11,9 @@ const createTables = `
 
 	CREATE TABLE routes (id TEXT PRIMARY KEY, template TEXT NOT NULL UNIQUE, workspace TEXT, object_view INTEGER NOT NULL) WITHOUT ROWID;
 	CREATE INDEX routes_workspace ON routes(workspace);
-	CREATE TABLE route_labels (route_id TEXT NOT NULL REFERENCES routes, label TEXT COLLATE NOCASE NOT NULL,
+	CREATE TABLE route_labels (route_id TEXT NOT NULL REFERENCES routes, label TEXT NOT NULL,
 		PRIMARY KEY (route_id, label)) WITHOUT ROWID;
-	CREATE INDEX labels_name ON route_labels(label);
+	CREATE INDEX labels_name ON route_labels(label COLLATE NOCASE);
 	CREATE TABLE route_kinds (route_id TEXT NOT NULL REFERENCES routes, kind TEXT NOT NULL, PRIMARY KEY (route_id, kind)) WITHOUT ROWID;
 	CREATE INDEX kinds_name ON route_kinds(kind);
 	CREATE TABLE route_page_types (route_id TEXT NOT NULL REFERENCES routes, page_type TEXT NOT NULL,

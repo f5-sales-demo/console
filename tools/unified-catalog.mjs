@@ -37,7 +37,7 @@ function schemaCheck(data, schema) {
 	assert.ok(verify(data), ajv.errorsText(verify.errors).slice(0, 4000));
 }
 
-export function buildCatalog() {
+export function buildCatalog(revision) {
 	const provenance = json(`${baselinePath}/provenance.json`);
 	for (const [file, hash] of Object.entries(provenance.files)) {
 		assert.equal(sha256(readFileSync(join(root, baselinePath, file))), hash, file);
@@ -49,7 +49,7 @@ export function buildCatalog() {
 	const observations = [];
 	const controls = [];
 	const relationships = new Map();
-	const sources = [...baseline.sources, { id: legacySource, revision: provenance.console_revision,
+	const sources = [...baseline.sources, { id: legacySource, revision: revision ?? provenance.console_revision,
 		description: "Console YAML, form discovery, API bindings, and saved screen snapshots" }];
 	const routeId = (template) => identify("route", normalize(template));
 	function ensure(template, workspace = null, page_type = null) {
@@ -364,9 +364,17 @@ export function buildCatalog() {
 		}
 	}
 	for (const route of routes.values()) {
-		const { path, overlay, matrix: state } = routeParts(route.template);
-		if (overlay) relate("overlay-on", route.id, routes.has(routeId(path)) ? routeId(path) : null);
-		if (state) relate("matrix-state-of", route.id, routes.has(routeId(path)) ? routeId(path) : null);
+		const { path, overlay, kind: overlayKind, matrix: state } = routeParts(route.template);
+		const page = routes.get(routeId(path));
+		if (overlay) {
+			route.page_types.add("config");
+			route.kinds.add(overlayKind);
+			relate("overlay-on", route.id, page?.id ?? null);
+		} else if (state && page) {
+			relate("matrix-state-of", route.id, page.id);
+			for (const type of page.page_types) route.page_types.add(type);
+			for (const kind of page.kinds) route.kinds.add(kind);
+		}
 		if (route.object_view && !overlay && !route.page_types.has("detail") &&
 			(route.page_types.has("monitoring") || route.page_types.has("logs"))) {
 			for (const kind of route.kinds) {

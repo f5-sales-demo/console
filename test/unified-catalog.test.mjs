@@ -56,6 +56,8 @@ test("keeps managed access and fixed object scope intact, and checks typed matri
 	assert.throws(() => renderRoute(list, makeInput({ namespace: "example-app", time: { seconds: 3600 } })));
 	assert.throws(() => renderRoute(list, makeInput({ tenant: "example.org", namespace: "example-app" })));
 	const requests = catalog.routes.find(({ template }) => template.endsWith("/security_monitoring/request;dateTime=3600;logsFilter={filters}"));
+	assert.ok(requests.kinds.includes("http_loadbalancer"));
+	assert.ok(requests.page_types.length);
 	const filtered = renderRoute(requests, makeInput({
 		name: "example-lb", namespace: "example-app", time: { seconds: 7200, end: 1761742800 },
 		filters: [{ values: ["example/request;one"], key: "req_id", operator: "In" }],

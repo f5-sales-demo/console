@@ -23,10 +23,12 @@ export function summarize(route, observations, corrections, mode) {
 	const subject = statuses.has("subject-verified");
 	const success = subject || statuses.has("page-rendered");
 	const failed = ["redirect", "unavailable", "subject-unconfirmed"].some((status) => statuses.has(status));
+	const redirectTargets = new Set(landings.filter(({ status }) => status === "redirect")
+		.map(({ destination_route_id }) => destination_route_id));
 	let status = "untested";
 	if (corrections.some(({ disposition }) => disposition === "withheld")) status = "withheld";
 	else if (corrections.some(({ disposition }) => disposition === "removed")) status = "removed";
-	else if (success && failed) status = "conflicting";
+	else if ((success && failed) || redirectTargets.size > 1) status = "conflicting";
 	else if (subject) status = "subject-verified";
 	else if (statuses.has("redirect")) status = "redirect";
 	else if (statuses.has("subject-unconfirmed")) status = "subject-unconfirmed";

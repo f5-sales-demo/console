@@ -35,7 +35,8 @@ function workspaceGuide(catalog) {
 export function buildRelease(output, revision) {
 	const path = resolve(output);
 	if (existsSync(path)) throw new Error(`Output path already exists: ${path}`);
-	const catalog = buildCatalog();
+	if (!/^[a-f0-9]{40}$/.test(revision)) throw new Error("Expected a full Console commit SHA");
+	const catalog = buildCatalog(revision);
 	mkdirSync(dirname(path), { recursive: true });
 	const temporary = mkdtempSync(join(dirname(path), ".console-build-"));
 	try {
