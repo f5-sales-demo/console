@@ -1,0 +1,44 @@
+---
+schema: "urn:xcsh:console:route:v1"
+id: support-requests
+label: Requests
+route:
+  pattern: /web/workspaces/administration/support/requests
+  supports_direct_link: true
+  breadcrumbs: [Administration, Support, Requests]
+context:
+  requires_login: true
+  requires_namespace: false
+  workspace: administration
+screen:
+  type: list
+  description: F5 Distributed Cloud support requests in the current tenant.
+  tabs:
+    - {id: active, label: Active, description: Selected on landing}
+    - {id: closed, label: Closed}
+    - {id: all, label: All}
+  controls:
+    - {id: add-request, type: button, label: Add Request}
+    - {id: filter, type: filter, label: Add Filter}
+    - {id: search, type: search-input, label: Search}
+  table:
+    columns:
+      - {id: id, label: ID}
+      - {id: subject, label: Subject}
+      - {id: workspace, label: Workspace}
+      - {id: namespace, label: Namespace}
+      - {id: type, label: Type}
+      - {id: created, label: Created}
+      - {id: author, label: Author}
+      - {id: status, label: Status}
+      - {id: updated, label: Updated}
+      - {id: updated-by, label: Updated By}
+      - {id: actions, label: Actions}
+operations:
+  - {type: list, inline: true}
+metadata:
+  confidence: validated
+  discovered_at: "2026-12-23"
+  console_version: "unreported"
+  validated_at: "2026-12-23"
+  notes: Browser case detail and post-submit controls await a suitable case fixture.

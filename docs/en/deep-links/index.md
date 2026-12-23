@@ -9,10 +9,10 @@ The first release uses the December 23, 2026 inventory and the pinned Console ma
 
 ## Downloads
 
-[JSON](https://github.com/f5-sales-demo/console/releases/download/catalog-v1.0.0/catalog.json) ·
-[JSON Schema](https://github.com/f5-sales-demo/console/releases/download/catalog-v1.0.0/catalog.schema.json) ·
-[Workspace index](https://github.com/f5-sales-demo/console/releases/download/catalog-v1.0.0/workspaces.md) ·
-[Release manifest and checksums](https://github.com/f5-sales-demo/console/releases/download/catalog-v1.0.0/manifest.json)
+[JSON](https://github.com/f5-sales-demo/console/releases/download/catalog-v1.1.0/catalog.json) ·
+[JSON Schema](https://github.com/f5-sales-demo/console/releases/download/catalog-v1.1.0/catalog.schema.json) ·
+[Workspace index](https://github.com/f5-sales-demo/console/releases/download/catalog-v1.1.0/workspaces.md) ·
+[Release manifest and checksums](https://github.com/f5-sales-demo/console/releases/download/catalog-v1.1.0/manifest.json)
 
 ## Guides
 

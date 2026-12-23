@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/f5-sales-demo/console/releases/download/catalog-v1.0.0/catalog.schema.json",
-  "title": "F5 Distributed Cloud Console Catalog 1.0.0",
+  "$id": "https://github.com/f5-sales-demo/console/releases/download/catalog-v1.1.0/catalog.schema.json",
+  "title": "F5 Distributed Cloud Console Catalog 1.1.0",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -34,7 +34,7 @@
       "const": "./catalog.schema.json"
     },
     "schema_version": {
-      "const": "1.0.0"
+      "const": "1.1.0"
     },
     "inventory_date": {
       "type": "string",

@@ -2,7 +2,7 @@
 title: Browse Console workspaces
 ---
 
-Start with a workspace tile, then follow a sidebar group, submenu or landing-page tab. The paths below are relative to `/web/workspaces/{workspace}/`. Use the full path in the [unified catalog](../corpus/) when building a URL. The [downloadable workspace index](https://github.com/f5-sales-demo/console/releases/download/catalog-v1.0.0/workspaces.md) is generated from the release JSON.
+Start with a workspace tile, then follow a sidebar group, submenu or landing-page tab. The paths below are relative to `/web/workspaces/{workspace}/`. Use the full path in the [unified catalog](../corpus/) when building a URL. The [downloadable workspace index](https://github.com/f5-sales-demo/console/releases/download/catalog-v1.1.0/workspaces.md) is generated from the release JSON.
 
 The two access modes showed different tile landings for Bot and Risk Management and Multi-Cloud App Connect. Support Operations surfaced in managed support. A workspace with no observed tile can still have historical KB rows.
 

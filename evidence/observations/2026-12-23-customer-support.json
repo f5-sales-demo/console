@@ -1,0 +1,140 @@
+{
+  "source": {
+    "id": "customer-support-chrome-2026-12-23",
+    "description": "Direct-access Chrome observations of the Support menu, Requests, and Contact Support drawer",
+    "date": "2026-12-23"
+  },
+  "observations": [
+    {
+      "id": "support-requests-landing",
+      "mode": "direct",
+      "scope": "page",
+      "status": "page-rendered",
+      "template": "/web/workspaces/administration/support/requests",
+      "page_type": "list",
+      "context": null,
+      "summary": "Track Requests opened the Requests table.",
+      "kind": "customer_support"
+    },
+    {
+      "id": "support-get-help-landing",
+      "mode": "direct",
+      "scope": "page",
+      "status": "page-rendered",
+      "template": "/web/workspaces/administration/support/get_help",
+      "page_type": "dashboard",
+      "context": null,
+      "summary": "Get Help rendered the support landing page."
+    }
+  ],
+  "controls": [
+    {
+      "id": "support-menu-track",
+      "mode": "direct",
+      "workspace": "administration",
+      "label": "Track Requests",
+      "type": "link",
+      "status": "navigation-observed",
+      "parent_label": "Support",
+      "context": null,
+      "summary": "Opened the Administration Requests page.",
+      "destination": "/web/workspaces/administration/support/requests"
+    },
+    {
+      "id": "support-menu-help",
+      "mode": "direct",
+      "workspace": "administration",
+      "label": "Get Help",
+      "type": "link",
+      "status": "navigation-observed",
+      "parent_label": "Support",
+      "context": null,
+      "summary": "Opened the Administration Get Help page.",
+      "destination": "/web/workspaces/administration/support/get_help"
+    },
+    {
+      "id": "support-menu-contact",
+      "mode": "direct",
+      "workspace": "administration",
+      "label": "Contact Support",
+      "type": "panel",
+      "status": "same-route-control-exercised",
+      "parent_label": "Support",
+      "context": null,
+      "summary": "Opened the Contact Support drawer over the home page.",
+      "parent_template": "/web/home"
+    },
+    {
+      "id": "support-tab-active",
+      "mode": "direct",
+      "workspace": "administration",
+      "label": "Active",
+      "type": "tab",
+      "status": "same-route-control-exercised",
+      "parent_label": "Requests",
+      "context": null,
+      "summary": "Selected Active on the same Requests route.",
+      "parent_template": "/web/workspaces/administration/support/requests"
+    },
+    {
+      "id": "support-tab-closed",
+      "mode": "direct",
+      "workspace": "administration",
+      "label": "Closed",
+      "type": "tab",
+      "status": "same-route-control-exercised",
+      "parent_label": "Requests",
+      "context": null,
+      "summary": "Selected Closed on the same Requests route.",
+      "parent_template": "/web/workspaces/administration/support/requests"
+    },
+    {
+      "id": "support-tab-all",
+      "mode": "direct",
+      "workspace": "administration",
+      "label": "All",
+      "type": "tab",
+      "status": "same-route-control-exercised",
+      "parent_label": "Requests",
+      "context": null,
+      "summary": "Selected All on the same Requests route.",
+      "parent_template": "/web/workspaces/administration/support/requests"
+    },
+    {
+      "id": "support-add-request",
+      "mode": "direct",
+      "workspace": "administration",
+      "label": "Add Request",
+      "type": "panel",
+      "status": "same-route-control-exercised",
+      "parent_label": "Requests",
+      "context": null,
+      "summary": "Opened the Contact Support drawer.",
+      "parent_template": "/web/workspaces/administration/support/requests"
+    },
+    {
+      "id": "support-new-request",
+      "mode": "direct",
+      "workspace": "administration",
+      "label": "Create New Support Request",
+      "type": "panel",
+      "status": "same-route-control-exercised",
+      "parent_label": "Get Help",
+      "context": null,
+      "summary": "Opened the same Contact Support drawer.",
+      "parent_template": "/web/workspaces/administration/support/get_help"
+    },
+    {
+      "id": "support-phone",
+      "mode": "direct",
+      "workspace": "administration",
+      "label": "via Phone",
+      "type": "panel",
+      "status": "same-route-control-exercised",
+      "parent_label": "Contact Support",
+      "context": null,
+      "summary": "Opened Contact Us via Phone with five regional phone links.",
+      "parent_template": "/web/workspaces/administration/support/requests"
+    }
+  ]
+}

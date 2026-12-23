@@ -96,3 +96,24 @@ verification.
 Use the [historical baseline](https://github.com/f5-sales-demo/console/blob/main/vendor/console-links/catalog.json)
 for original ledger, correction, and crosswalk records. The unified build preserves dated evidence
 and reports conflicting observations together.
+
+## Recheck the customer support form
+
+On macOS, open the approved demo Console in Chrome and sign in. Chrome needs
+JavaScript from Apple Events enabled and the terminal needs existing macOS
+Automation and Accessibility access to navigate the Support menu. Run the
+check while Chrome is available for its keyboard steps.
+
+```sh
+npm ci --ignore-scripts
+node tools/check-customer-support.mjs "https://TENANT.console.ves.volterra.io"
+```
+
+The check opens and closes a task tab. It follows the Support menu and
+all three Contact Support entry points, selects the Requests tabs, and checks
+every available workspace, namespace, type, topic, and priority combination.
+After selecting a workspace, it waits for the expected Namespace choices to settle.
+It also checks both timezone layouts and the phone dialog. The task tab
+blocks form submission, network writes through fetch or XMLHttpRequest,
+and beacons during the check. Output contains only workspace labels and
+counts. Case detail and post-submit behavior require a separate case fixture.
