@@ -1,10 +1,9 @@
 import { execFileSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { modes, sha256 } from "./console-link-model.mjs";
-import { writeSqlite } from "./catalog-sqlite.mjs";
-import { buildCatalog, root, version } from "./unified-catalog.mjs";
+import { buildCatalog, catalogSchema, root, version } from "./unified-catalog.mjs";
 
 const toJson = (value) => `${JSON.stringify(value, null, 2)}\n`;
 
@@ -14,7 +13,7 @@ function workspaceGuide(catalog) {
 	const lines = [
 		"# Console workspace guide", "",
 		`Catalog ${catalog.schema_version}. Pinned inventory ${catalog.inventory_date}.`, "",
-		"The counts include historical templates and controls. Use the JSON or SQLite index to check mode and subject evidence.", "",
+		"The counts include historical templates and controls. Use the catalog JSON to check mode and subject evidence.", "",
 		"| Workspace | Key | Routes | Controls | Direct tile | Managed support tile |",
 		"| --- | --- | ---: | ---: | --- | --- |",
 	];
@@ -40,10 +39,9 @@ export function buildRelease(output, revision) {
 	mkdirSync(dirname(path), { recursive: true });
 	const temporary = mkdtempSync(join(dirname(path), ".console-build-"));
 	try {
-		const artifacts = ["catalog.json", "catalog.schema.json", "catalog.sqlite", "workspaces.md"];
+		const artifacts = ["catalog.json", "catalog.schema.json", "workspaces.md"];
 		writeFileSync(join(temporary, "catalog.json"), toJson(catalog));
-		copyFileSync(join(root, "schemas/unified-catalog.schema.json"), join(temporary, "catalog.schema.json"));
-		const sqlite = writeSqlite(catalog, join(temporary, "catalog.sqlite"));
+		writeFileSync(join(temporary, "catalog.schema.json"), toJson(catalogSchema()));
 		writeFileSync(join(temporary, "workspaces.md"), workspaceGuide(catalog));
 		const files = Object.fromEntries(artifacts.map((file) => {
 			const content = readFileSync(join(temporary, file));
@@ -54,7 +52,7 @@ export function buildRelease(output, revision) {
 			console_source: { repository: "f5-sales-demo/console", revision },
 			imported_source: catalog.provenance,
 			upstream_sources: catalog.sources,
-			runtime: { node: process.versions.node, sqlite },
+			runtime: { node: process.versions.node },
 			pinned_templates: catalog.pinned_template_count,
 			counts: Object.fromEntries(Object.entries(catalog).filter(([, value]) => Array.isArray(value))
 				.map(([key, value]) => [key, value.length])),

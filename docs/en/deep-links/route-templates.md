@@ -54,7 +54,7 @@ restored time pickers and filter chips. A no-match request filter can still veri
 
 ## Build a link with the lookup command
 
-Choose an exact route ID and access mode from the catalog. Save your values privately.
+Choose an exact route ID and access mode from the catalog. The route’s `bindings` show the required inputs and fixed scopes. Save your values privately.
 This managed-support example uses a namespaced page and separately supplies the namespace
 of the object shown in the drawer.
 

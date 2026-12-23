@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import { load } from "js-yaml";
-import { identify, modes, normalize, routeParts, sha256, summarize, workspaceOf } from "./console-link-model.mjs";
+import { identify, modes, normalize, routeParts, sha256, summarize, templateBindings, workspaceOf } from "./console-link-model.mjs";
 
 export const root = fileURLToPath(new URL("../", import.meta.url));
 export const version = "1.0.0";
@@ -28,6 +28,32 @@ function checkedIndex(rows, key, label) {
 		index.set(row[key], row);
 	}
 	return index;
+}
+
+// Compose the standalone schema from the schemas that govern the source YAML.
+export function catalogSchema() {
+	const components = {
+		"common.schema.json": "console_common",
+		"route.schema.json": "screen_definition",
+		"resource.schema.json": "resource_definition",
+		"workflow.schema.json": "workflow_definition",
+	};
+	const rewrite = (value, component) => {
+		if (Array.isArray(value)) return value.map((entry) => rewrite(entry, component));
+		if (typeof value !== "object" || !value) return value;
+		return Object.fromEntries(Object.entries(value).map(([key, entry]) => {
+			if (key !== "$ref") return [key, rewrite(entry, component)];
+			const [file, fragment = ""] = entry.split("#");
+			const target = file ? components[file] : component;
+			return [key, target ? `#/$defs/${target}${fragment}` : entry];
+		}));
+	};
+	const schema = rewrite(json("schemas/unified-catalog.schema.json"), null);
+	for (const [file, component] of Object.entries(components)) {
+		const { $id, $schema, ...definition } = json(`schemas/${file}`);
+		schema.$defs[component] = rewrite(definition, component);
+	}
+	return schema;
 }
 
 function schemaCheck(data, schema) {
@@ -66,6 +92,7 @@ export function buildCatalog(revision) {
 				kinds: new Set(),
 				labels: new Set(),
 				object_view: !!parts.overlay || parts.path.includes("{name}"),
+				bindings: templateBindings(parts),
 				matrix: new Map(),
 				assertions: [],
 			});
@@ -83,9 +110,9 @@ export function buildCatalog(revision) {
 		if (evidence_id && !refs.includes(evidence_id)) refs.push(evidence_id);
 	}
 	function observe(id, source, mode, scope, status, route_id, collection, record_id, summary,
-		{ context = null, control_id = null, destination_route_id = null } = {}) {
+		{ context = null, control_id = null, destination_route_id = null, details = null } = {}) {
 		observations.push({ id, source, mode, scope, status, route_id, control_id, destination_route_id,
-			ref: { collection, record_id }, context, summary });
+			ref: { collection, record_id }, context, summary, details });
 	}
 	function assertRoute(template, file, field, workspace, type, label) {
 		const id = ensure(template, workspace, type);
@@ -129,7 +156,7 @@ export function buildCatalog(revision) {
 			assert.ok(status, result.status);
 			const destination_route_id = ensure(result.destination);
 			observe(obsId(row, mode), row.source, mode, status === "subject-verified" ? "object-subject" : "page",
-				status, row.id, "route_ledger", row.id, result.status, { destination_route_id });
+				status, row.id, "route_ledger", row.id, result.status, { destination_route_id, details: { outcome: result.status, discovery: row.discovery } });
 			if (["page-rendered", "subject-verified"].includes(status)) {
 				for (const kb of referenceByRoute.get(row.id) ?? []) {
 					if (kb.params_verified) matrix(row.id, mode, (kb.matrix_params ?? []).filter((key) => key === "dateTime" || key === "logsFilter"));
@@ -244,7 +271,7 @@ export function buildCatalog(revision) {
 			const summary = [evidence.status, evidence.note].filter(Boolean).join(" · ");
 			observe(obsId(follow, mode), follow.source, mode, confirmed ? "object-subject" : "page",
 				viaRedirect && !actual ? "inconclusive" : status, actual ?? input, "follow_up", follow.id,
-				summary, { context: evidence.context });
+				summary, { context: evidence.context, details: { outcome: evidence.status, fixture_kind: follow.fixture_kind, fixture_scope: follow.fixture_scope } });
 		}
 	}
 	for (const spot of baseline.spot_checks) {
@@ -254,7 +281,7 @@ export function buildCatalog(revision) {
 			const qualified = spotOutcomes[spot.id]?.[mode] ?? spotOutcomes[spot.id]?.both;
 			const status = qualified ?? (id ? "page-rendered" : "inconclusive");
 			const scope = status.startsWith("subject-") ? "object-subject" : "page";
-			observe(obsId(spot, mode), spot.source, mode, scope, status, id, "spot_checks", spot.id, result.evidence);
+			observe(obsId(spot, mode), spot.source, mode, scope, status, id, "spot_checks", spot.id, result.evidence, { details: { label: spot.label, expected: spot.expected } });
 			if (id) {
 				const keys = [...routes.get(id).template.matchAll(/;(dateTime|logsFilter)=/g)].map((match) => match[1]);
 				matrix(id, mode, keys);
@@ -266,12 +293,12 @@ export function buildCatalog(revision) {
 		for (const context of ["primary", "demo"]) {
 			const status = probe[`${context}_http_status`];
 			observe(`${probe.id}/${context}`, probe.source, "managed_support", "api-list",
-				`http-${status}`, routeId(row.url_template), "managed_list_checks", probe.id, null, { context });
+				`http-${status}`, routeId(row.url_template), "managed_list_checks", probe.id, null, { context, details: { http_status: status } });
 		}
 	}
 
-	const forms = manifests("docs/form-discovery").map(([file, form]) => ({ file, kind: form.resource }));
-	const bindings = manifests("catalog/mappings").map(([file, row]) => ({ file, resource_id: row.resource }));
+	const forms = manifests("docs/form-discovery").map(([file, definition]) => ({ file, kind: definition.resource, definition }));
+	const bindings = manifests("catalog/mappings").map(([file, definition]) => ({ file, resource_id: definition.resource, definition }));
 	const snapshots = entries("docs/snapshots", "").map((file) => ({ file }));
 	const resources = manifests("catalog/resources").map(([file, row]) => {
 		const template = `${row.console.route_prefix}${row.console.route_pattern}`;
@@ -279,7 +306,7 @@ export function buildCatalog(revision) {
 			row.console.workspace, "list", row.label);
 		routes.get(primary_route_id).kinds.add(row.api.kind);
 		const related = corrected_rows.filter(({ kind }) => row.api.kind === kind);
-		return { id: row.id, key: basename(file, ".yaml"), file, label: row.label, kind: row.api.kind, primary_route_id,
+		return { id: row.id, key: basename(file, ".yaml"), file, label: row.label, kind: row.api.kind, primary_route_id, definition: row,
 			form_files: forms.filter(({ kind }) => kind === row.api.kind).map(({ file }) => file),
 			binding_files: bindings.filter(({ resource_id }) => resource_id === row.id).map(({ file }) => file),
 			review_candidates: related.filter(({ route_id }) => route_id !== primary_route_id)
@@ -296,7 +323,7 @@ export function buildCatalog(revision) {
 			controls.push({ id: `screen/${row.id}/${control.id}`, workspace, label: control.label, type: control.type,
 				modes: [], destinations: modeMap(() => null), parent: { route_id: primary_route_id }, file });
 		}
-		return { id: row.id, key: basename(file, ".yaml"), file, label: row.label, primary_route_id, detail_route_id,
+		return { id: row.id, key: basename(file, ".yaml"), file, label: row.label, primary_route_id, detail_route_id, definition: row,
 			resource_id: row.screen.primary_resource ?? null,
 			operations: (row.operations ?? []).map(({ type, inline, workflow }) => ({
 				type, inline: inline ?? false, workflow_file: workflow ? join("catalog", workflow).replaceAll("\\", "/") : null,
@@ -306,6 +333,8 @@ export function buildCatalog(revision) {
 	const workflows = manifests("catalog/workflows").map(([file, row]) => ({
 		id: row.id, file, key: file.slice("catalog/workflows/".length, -".yaml".length), label: row.label,
 		resource_ids: [row.resource].flat(), operation: row.operation, confidence: row.metadata?.confidence ?? null,
+		parameters: row.params ?? {}, preconditions: row.preconditions ?? [], postconditions: row.postconditions ?? [],
+		metadata: row.metadata ?? {}, definition: row,
 	}));
 	const navigationFile = "catalog/navigation/console-tree.yaml";
 	function visit(nodes, parents = [], workspace = null) {
@@ -320,6 +349,7 @@ export function buildCatalog(revision) {
 				modes: [], destinations: modeMap(() => target), route_prefix,
 				parent: parents.length ? { control_id: `tree/${parents.join("/")}` } : {},
 				file: navigationFile, screen_file: node.route_file ? `catalog/${node.route_file}` : null,
+				menu_path: node.menu_path ?? null, note: node.note ?? null,
 				source_destination: node.route ?? null });
 			visit(node.children ?? [], path, scope);
 		}
@@ -429,7 +459,7 @@ function datedReceipts() {
 }
 
 function validateCatalog(catalog) {
-	schemaCheck(catalog, json("schemas/unified-catalog.schema.json"));
+	schemaCheck(catalog, catalogSchema());
 	const resolutions = Object.fromEntries(["routes", "sources", "controls", "workspaces", "observations", "resources",
 		"screens", "workflows", "relationships"].map((key) => [key, checkedIndex(catalog[key], "id", key)]));
 	const fileSets = Object.fromEntries(["workflows", "forms", "screens", "bindings"].map((key) =>

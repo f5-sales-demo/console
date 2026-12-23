@@ -91,7 +91,7 @@ verification.
 3. Record tiles, groups, links, tabs, and panels in `controls`. Store the parent route and product label when known. A same-page control has a parent template and no destination. Store observed route outcomes and tested matrix state in `observations`.
 4. Check the full diff for tenant slugs, hostnames, users, namespaces, object names and IDs, filter values, and their encoded forms. Keep match contents private. Review the staged diff, new files, and public notes. Resolve every unexpected match and run a secret scan before publishing.
 5. Run `npm test` and `npm run validate`. Build the release from a fresh checkout twice into different empty output paths. The build validates both JSON schemas and references. Compare the outputs byte-for-byte and verify the checksums in `manifest.json`.
-6. Publish the reviewed receipt and sanitized coverage summary through the Console repository. Publish versioned assets and verify the public Pages guides and download checksums. Keep the raw captures and generated local databases outside Git. Remove disposable exports after verification and document the release condition of any private evidence retained for an open issue.
+6. Publish the reviewed receipt and sanitized coverage summary through the Console repository. Publish versioned assets and verify the public Pages guides and download checksums. Keep the raw captures outside Git. Remove disposable build outputs after verification and document the release condition of any private evidence retained for an open issue.
 
 Use the [historical baseline](https://github.com/f5-sales-demo/console/blob/main/vendor/console-links/catalog.json)
 for original ledger, correction, and crosswalk records. The unified build preserves dated evidence

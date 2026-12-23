@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://f5-sales-demo.github.io/console/schemas/unified-catalog-1.0.0.json",
+  "$id": "https://github.com/f5-sales-demo/console/releases/download/catalog-v1.0.0/catalog.schema.json",
   "title": "F5 Distributed Cloud Console Catalog 1.0.0",
   "type": "object",
   "additionalProperties": false,
@@ -204,7 +204,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["file", "kind"],
+        "required": ["file", "kind", "definition"],
         "properties": {
           "file": {
             "type": "string",
@@ -213,6 +213,9 @@
           "kind": {
             "type": "string",
             "minLength": 1
+          },
+          "definition": {
+            "$ref": "#/$defs/discoveredForm"
           }
         }
       }
@@ -222,7 +225,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["file", "resource_id"],
+        "required": ["file", "resource_id", "definition"],
         "properties": {
           "file": {
             "type": "string",
@@ -231,6 +234,9 @@
           "resource_id": {
             "type": "string",
             "minLength": 1
+          },
+          "definition": {
+            "$ref": "#/$defs/apiFieldBinding"
           }
         }
       }
@@ -410,7 +416,8 @@
         "object_view",
         "matrix",
         "assertions",
-        "evidence"
+        "evidence",
+        "bindings"
       ],
       "properties": {
         "id": {
@@ -580,6 +587,25 @@
               }
             }
           }
+        },
+        "bindings": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["page_namespace", "object_namespace", "object_name", "object_kind"],
+          "properties": {
+            "page_namespace": {
+              "$ref": "#/$defs/routeBinding"
+            },
+            "object_namespace": {
+              "$ref": "#/$defs/routeBinding"
+            },
+            "object_name": {
+              "$ref": "#/$defs/routeBinding"
+            },
+            "object_kind": {
+              "type": ["string", "null"]
+            }
+          }
         }
       }
     },
@@ -688,6 +714,15 @@
         },
         "route_prefix": {
           "type": ["string", "null"]
+        },
+        "menu_path": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "string"
+          }
+        },
+        "note": {
+          "type": ["string", "null"]
         }
       }
     },
@@ -782,7 +817,8 @@
         "destination_route_id",
         "ref",
         "context",
-        "summary"
+        "summary",
+        "details"
       ],
       "properties": {
         "id": {
@@ -847,6 +883,35 @@
         },
         "summary": {
           "type": ["string", "null"]
+        },
+        "details": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "outcome": {
+              "type": "string"
+            },
+            "discovery": {
+              "type": "string"
+            },
+            "fixture_kind": {
+              "type": ["string", "null"]
+            },
+            "fixture_scope": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            },
+            "expected": {
+              "type": "string"
+            },
+            "http_status": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 599
+            }
+          }
         }
       }
     },
@@ -905,7 +970,8 @@
         "form_files",
         "binding_files",
         "review_candidates",
-        "route_links"
+        "route_links",
+        "definition"
       ],
       "properties": {
         "id": {
@@ -982,13 +1048,26 @@
               }
             }
           }
+        },
+        "definition": {
+          "$ref": "resource.schema.json"
         }
       }
     },
     "screen": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "key", "file", "label", "primary_route_id", "detail_route_id", "resource_id", "operations"],
+      "required": [
+        "id",
+        "key",
+        "file",
+        "label",
+        "primary_route_id",
+        "detail_route_id",
+        "resource_id",
+        "operations",
+        "definition"
+      ],
       "properties": {
         "id": {
           "type": "string",
@@ -1051,13 +1130,29 @@
               }
             }
           }
+        },
+        "definition": {
+          "$ref": "route.schema.json"
         }
       }
     },
     "workflow": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "key", "file", "label", "resource_ids", "operation", "confidence"],
+      "required": [
+        "id",
+        "key",
+        "file",
+        "label",
+        "resource_ids",
+        "operation",
+        "confidence",
+        "parameters",
+        "preconditions",
+        "postconditions",
+        "metadata",
+        "definition"
+      ],
       "properties": {
         "id": {
           "type": "string",
@@ -1089,6 +1184,164 @@
         },
         "confidence": {
           "type": ["string", "null"]
+        },
+        "parameters": {
+          "$ref": "workflow.schema.json#/properties/params"
+        },
+        "preconditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "postconditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "metadata": {
+          "$ref": "workflow.schema.json#/properties/metadata"
+        },
+        "definition": {
+          "$ref": "workflow.schema.json"
+        }
+      }
+    },
+    "routeBinding": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": {
+            "type": {
+              "const": "absent"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "value"],
+          "properties": {
+            "type": {
+              "const": "fixed"
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "parameter"],
+          "properties": {
+            "type": {
+              "const": "parameter"
+            },
+            "parameter": {
+              "enum": ["namespace", "object_namespace", "name"]
+            }
+          }
+        }
+      ]
+    },
+    "discoveredForm": {
+      "type": "object",
+      "required": ["resource"],
+      "properties": {
+        "resource": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workspace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "route": {
+          "type": "string",
+          "minLength": 1
+        },
+        "namespace_scoped": {
+          "type": "boolean"
+        },
+        "add_action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "form_tabs": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "footer_buttons": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "sections": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "apiFieldBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resource", "api_kind", "api_schema", "total_api_properties", "sections"],
+      "properties": {
+        "resource": {
+          "type": "string",
+          "minLength": 1
+        },
+        "api_kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "api_schema": {
+          "type": "string",
+          "minLength": 1
+        },
+        "total_api_properties": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sections": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
         }
       }
     }

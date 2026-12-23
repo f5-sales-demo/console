@@ -16,6 +16,21 @@ export function routeParts(template) {
 	return match.groups;
 }
 
+function pathBinding(value, parameter) {
+	if (!value) return { type: "absent" };
+	return value === "{ns}" ? { type: "parameter", parameter } : { type: "fixed", value };
+}
+
+export function templateBindings(parts) {
+	const pageScope = /\/namespaces\/([^/]+)/.exec(parts.path)?.[1];
+	return {
+		page_namespace: pathBinding(pageScope, "namespace"),
+		object_namespace: pathBinding(parts.object_namespace, "object_namespace"),
+		object_name: parts.overlay || parts.path.includes("{name}") ? { type: "parameter", parameter: "name" } : { type: "absent" },
+		object_kind: parts.kind ?? null,
+	};
+}
+
 export function summarize(route, observations, corrections, mode) {
 	const entries = observations.filter((entry) => entry.mode === mode);
 	const landings = entries.filter(({ scope }) => scope === "page" || scope === "object-subject");

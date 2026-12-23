@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
+import Ajv2020 from "ajv/dist/2020.js";
+import addFormats from "ajv-formats";
 import { buildRelease } from "../tools/build-catalog-release.mjs";
 import { sha256 } from "../tools/console-link-model.mjs";
 import { buildCatalog } from "../tools/unified-catalog.mjs";
@@ -84,7 +85,7 @@ test("a page landing and API authorization do not establish a verified object li
 	assert.ok(verifiedLink(matched, makeInput({ name: "example", namespace: "example-app", object_namespace: "example-app" })));
 });
 
-test("builds byte-identical releases and preserves every unified record in SQLite", () => {
+test("builds byte-identical releases with a self-contained schema and complete JSON", () => {
 	const directory = mkdtempSync(join(tmpdir(), "console-catalog-test-"));
 	try {
 		const first = join(directory, "first");
@@ -97,28 +98,33 @@ test("builds byte-identical releases and preserves every unified record in SQLit
 			assert.deepEqual(read(file), readFileSync(join(second, file)), file);
 			if (file !== "manifest.json") assert.equal(sha256(read(file)), manifest.files[file].sha256, file);
 		}
-		const db = new DatabaseSync(join(first, "catalog.sqlite"), { readOnly: true });
-		try {
-			assert.equal(db.prepare("PRAGMA integrity_check").get().integrity_check, "ok");
-			assert.deepEqual(db.prepare("PRAGMA foreign_key_check").all(), []);
-			const rows = db.prepare("SELECT record FROM records WHERE collection = ? ORDER BY position");
-			const metadata = db.prepare("SELECT value FROM metadata WHERE key = ?");
-			for (const [key, value] of Object.entries(JSON.parse(read("catalog.json")))) {
-				const exported = Array.isArray(value)
-					? rows.all(key).map(({ record }) => JSON.parse(record))
-					: JSON.parse(metadata.get(key).value);
-				assert.deepEqual(exported, value, key);
-			}
-			const workspaces = db.prepare(`
-				SELECT DISTINCT c.workspace
-				FROM controls AS c JOIN control_modes AS m ON c.id = m.control_id
-				WHERE c.label = 'TCP Load Balancers' AND m.mode = 'direct' AND m.destination_route_id IS NOT NULL
-			`).all();
-			assert.ok(workspaces.length > 1);
-		} finally {
-			db.close();
-		}
+		const published = JSON.parse(read("catalog.json"));
+		const ajv = new Ajv2020({ allErrors: true, strict: false });
+		addFormats(ajv);
+		const validate = ajv.compile(JSON.parse(read("catalog.schema.json")));
+		assert.ok(validate(published), ajv.errorsText(validate.errors));
+		assert.deepEqual(published, catalog);
+		assert.deepEqual(readdirSync(first).sort(), ["catalog.json", "catalog.schema.json", "manifest.json", "workspaces.md"]);
 	} finally {
 		rmSync(directory, { recursive: true, force: true });
 	}
+});
+
+test("publishes structured route, screen, form, and workflow metadata", () => {
+	const pool = catalog.resources.find(({ id }) => id === "origin-pool");
+	assert.ok(pool.definition.form.sections.length);
+	const form = catalog.forms.find(({ kind }) => kind === "origin_pool");
+	assert.ok(form.definition.sections.some(({ fields }) => fields?.length));
+	const screen = catalog.screens.find(({ id }) => id === "http-load-balancers");
+	assert.ok(screen.definition.route.breadcrumbs.includes("Manage"));
+	assert.ok(screen.definition.screen.table.columns.some(({ id }) => id === "name"));
+	assert.equal(catalog.bindings[0].definition.sections.origins["spec.default_pool"], "viewsorigin_poolGlobalSpecType");
+	const hardware = catalog.routes.find(({ template }) => template.includes("namespace=shared;objectType=certified_hardware"));
+	assert.deepEqual(hardware.bindings.object_namespace, { type: "fixed", value: "shared" });
+	assert.equal(hardware.bindings.object_kind, "certified_hardware");
+	const workflow = catalog.workflows.find(({ id }) => id === "waap-full-stack-demo");
+	assert.equal(workflow.resource_ids.length, 3);
+	assert.ok(workflow.parameters.app_name.required);
+	assert.ok(workflow.preconditions.includes("user_logged_in"));
+	assert.ok(workflow.definition.steps.length > 1);
 });
