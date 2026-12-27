@@ -1,0 +1,85 @@
+{
+  "source": {
+    "id": "console-aliases-2026-12-27",
+    "date": "2026-12-27",
+    "description": "Independent browser replays of first-party route references in direct and managed-support modes. Each mode checked 88 previously unlisted references. In each mode, two aliases redirected to tested destinations and 83 redirected to Page Not Found. The remaining three findings were file references or a scoped policy refusal. Object fixture and full rendered-route coverage remain open."
+  },
+  "observations": [
+    {
+      "id": "console-aliases-2026-12-27/direct/workspace-home",
+      "mode": "direct",
+      "scope": "page",
+      "status": "redirect",
+      "template": "/web/workspaces/",
+      "context": null,
+      "summary": "The workspaces prefix redirected to Console Home.",
+      "destination": "/web/home"
+    },
+    {
+      "id": "console-aliases-2026-12-27/direct/application-dashboard",
+      "mode": "direct",
+      "scope": "page",
+      "status": "redirect",
+      "template": "/web/workspaces/multi-cloud-app-connect/namespaces/",
+      "context": null,
+      "summary": "The applications namespace prefix redirected to the default applications dashboard.",
+      "destination": "/web/workspaces/multi-cloud-app-connect/namespaces/default/overview/applications/dashboard"
+    },
+    {
+      "id": "console-aliases-2026-12-27/direct/home-rendered",
+      "mode": "direct",
+      "scope": "page",
+      "status": "page-rendered",
+      "template": "/web/home",
+      "context": null,
+      "summary": "Console Home displayed the workspace section on an independent visit."
+    },
+    {
+      "id": "console-aliases-2026-12-27/direct/applications-rendered",
+      "mode": "direct",
+      "scope": "page",
+      "status": "page-rendered",
+      "template": "/web/workspaces/multi-cloud-app-connect/namespaces/default/overview/applications/dashboard",
+      "context": null,
+      "summary": "The applications dashboard rendered on an independent visit."
+    },
+    {
+      "id": "console-aliases-2026-12-27/managed_support/workspace-home",
+      "mode": "managed_support",
+      "scope": "page",
+      "status": "redirect",
+      "template": "/web/workspaces/",
+      "context": null,
+      "summary": "The workspaces prefix redirected to Console Home.",
+      "destination": "/web/home"
+    },
+    {
+      "id": "console-aliases-2026-12-27/managed_support/application-dashboard",
+      "mode": "managed_support",
+      "scope": "page",
+      "status": "redirect",
+      "template": "/web/workspaces/multi-cloud-app-connect/namespaces/",
+      "context": null,
+      "summary": "The applications namespace prefix redirected to the default applications dashboard.",
+      "destination": "/web/workspaces/multi-cloud-app-connect/namespaces/default/overview/applications/dashboard"
+    },
+    {
+      "id": "console-aliases-2026-12-27/managed_support/home-rendered",
+      "mode": "managed_support",
+      "scope": "page",
+      "status": "page-rendered",
+      "template": "/web/home",
+      "context": null,
+      "summary": "Console Home displayed the workspace section on an independent visit."
+    },
+    {
+      "id": "console-aliases-2026-12-27/managed_support/applications-rendered",
+      "mode": "managed_support",
+      "scope": "page",
+      "status": "page-rendered",
+      "template": "/web/workspaces/multi-cloud-app-connect/namespaces/default/overview/applications/dashboard",
+      "context": null,
+      "summary": "The applications dashboard rendered on an independent visit."
+    }
+  ]
+}
