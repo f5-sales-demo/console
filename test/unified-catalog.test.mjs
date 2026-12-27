@@ -39,6 +39,30 @@ test("links a withheld drawer only to its explicitly recorded list and preserves
 	assert.ok(evidence.observations.some((entry) => entry.destination_route_id === redirect.to));
 });
 
+test("records both verified aliases and their rendered destinations in both access modes", () => {
+	const aliases = [
+		["/web/workspaces/", "/web/home"],
+		["/web/workspaces/multi-cloud-app-connect/namespaces/",
+			"/web/workspaces/multi-cloud-app-connect/namespaces/default/overview/applications/dashboard"],
+	];
+	for (const [input, destination] of aliases) {
+		const alias = route(input);
+		const target = route(destination);
+		assert.ok(alias);
+		assert.ok(target);
+		for (const mode of ["direct", "managed_support"]) {
+			const result = lookup(catalog, { route_id: alias.id, mode })[0];
+			assert.equal(result.evidence[mode].status, "redirect");
+			assert.ok(result.evidence[mode].observations.some((entry) => entry.destination_route_id === target.id));
+			assert.ok(catalog.relationships.some((entry) =>
+				entry.type === "redirect" && entry.from === alias.id && entry.to === target.id && entry.mode === mode));
+			assert.ok(catalog.observations.some((entry) =>
+				entry.route_id === target.id && entry.mode === mode && entry.status === "page-rendered" &&
+				entry.source === "console-aliases-2026-12-27"));
+		}
+	}
+});
+
 test("keeps managed access and fixed object scope intact, and checks typed matrix state", () => {
 	const hardware = catalog.routes.find(({ template }) => template.includes("namespace=shared;objectType=certified_hardware"));
 	const url = renderRoute(hardware, makeInput({
