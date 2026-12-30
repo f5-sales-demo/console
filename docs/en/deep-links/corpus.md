@@ -2,7 +2,7 @@
 title: Query the unified catalog
 ---
 
-The [release manifest](https://github.com/f5-sales-demo/console/releases/download/catalog-v1.2.0/manifest.json)
+The [release manifest](https://github.com/f5-sales-demo/console/releases/download/catalog-v1.3.0/manifest.json)
 records the Console release commit, the audited input revisions, and the SHA-256 and byte count
 of the JSON, self-contained schema, and generated workspace guide. Referenced source files
 resolve from the root of the Console checkout at that commit.
@@ -29,9 +29,10 @@ well. A workflow entry provides parameters, preconditions, postconditions, confi
 
 ## Query the JSON
 
-Download the release assets, or build them from a clean Console tag checkout using Node.js
+Download the catalogue v1.3.0 assets, or build them from that Console tag using Node.js
 26.15.1 and the checked-in lockfile. The dependency installation uses the npm registry.
 The build reads local files and writes a new output directory.
+[Catalogue v1.3.0 release](https://github.com/f5-sales-demo/console/releases/tag/catalog-v1.3.0)
 
 ```sh
 npm ci --ignore-scripts
@@ -52,7 +53,9 @@ mode, and `--values` pointing to a private local JSON file. See the
 
 The route-by-mode coverage report records direct and managed-support outcomes for published templates and
 additional discovery candidates. It keeps initial navigation, independent replays, discovery, and
-evidence gaps distinct. [Survey coverage](https://github.com/f5-sales-demo/console/blob/main/evidence/coverage/README.md)
+evidence gaps distinct.
+[Coverage report](https://github.com/f5-sales-demo/console/blob/catalog-v1.3.0/evidence/coverage/2026-12-30-console-survey.json) ·
+[Coverage guide](https://github.com/f5-sales-demo/console/blob/catalog-v1.3.0/evidence/coverage/README.md)
 
 ## Inspect the historical source
 
