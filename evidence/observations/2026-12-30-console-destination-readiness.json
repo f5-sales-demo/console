@@ -1,0 +1,63 @@
+{
+  "source": {
+    "id": "console-destination-readiness-2026-12-30",
+    "date": "2026-12-30",
+    "description": "Controlled direct and managed-support Chrome replay of pinned Console destinations"
+  },
+  "observations": [
+    {
+      "id": "console-destination-readiness-2026-12-30/discovery-alias/direct",
+      "mode": "direct",
+      "scope": "page",
+      "status": "inconclusive",
+      "template": "/web/workspaces/multi-cloud-app-connect/namespaces/default/manage/discovery",
+      "context": null,
+      "summary": "The browser showed the workspace heading without confirming a destination screen or reproducing the previously observed Discovery redirect."
+    },
+    {
+      "id": "console-destination-readiness-2026-12-30/discovery-alias/managed_support",
+      "mode": "managed_support",
+      "scope": "page",
+      "status": "inconclusive",
+      "template": "/web/workspaces/multi-cloud-app-connect/namespaces/default/manage/discovery",
+      "context": null,
+      "summary": "The browser showed the workspace heading without confirming a destination screen or reproducing the previously observed Discovery redirect."
+    },
+    {
+      "id": "console-destination-readiness-2026-12-30/discovery-destination/direct",
+      "mode": "direct",
+      "scope": "page",
+      "status": "inconclusive",
+      "template": "/web/workspaces/multi-cloud-app-connect/namespaces/default/manage/discovery/k8s",
+      "context": null,
+      "summary": "Independently opening the previously recorded Kubernetes Discovery destination showed the workspace heading without confirming the destination screen."
+    },
+    {
+      "id": "console-destination-readiness-2026-12-30/discovery-destination/managed_support",
+      "mode": "managed_support",
+      "scope": "page",
+      "status": "inconclusive",
+      "template": "/web/workspaces/multi-cloud-app-connect/namespaces/default/manage/discovery/k8s",
+      "context": null,
+      "summary": "Independently opening the previously recorded Kubernetes Discovery destination showed the workspace heading without confirming the destination screen."
+    },
+    {
+      "id": "console-destination-readiness-2026-12-30/site-map/direct",
+      "mode": "direct",
+      "scope": "page",
+      "status": "page-rendered",
+      "template": "/web/workspaces/distributed-apps/namespaces/default/sites/site_map",
+      "context": null,
+      "summary": "The visible Site Map panel and both documented, namespace-scoped graph reads were verified on the initial visit and independent replay."
+    },
+    {
+      "id": "console-destination-readiness-2026-12-30/site-map/managed_support",
+      "mode": "managed_support",
+      "scope": "page",
+      "status": "page-rendered",
+      "template": "/web/workspaces/distributed-apps/namespaces/default/sites/site_map",
+      "context": null,
+      "summary": "The visible Site Map panel and both documented, namespace-scoped graph reads were verified on the initial visit and independent replay."
+    }
+  ]
+}
