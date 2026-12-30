@@ -1,0 +1,81 @@
+{
+  "source": {
+    "id": "console-survey-2026-12-30",
+    "date": "2026-12-30",
+    "description": "Read-only Chrome survey evidence with widget-scoped tabs and complete native pagination"
+  },
+  "observations": [
+    {
+      "id": "console-survey-2026-12-30/6a24b954a9c4/direct",
+      "mode": "direct",
+      "scope": "page",
+      "status": "page-rendered",
+      "template": "/web/workspaces/web-app-and-api-protection/namespaces/{ns}/references/attack_signatures",
+      "context": null,
+      "summary": "Rendered the list and verified 973 native Next actions, covering all 974 pages with complete response evidence."
+    },
+    {
+      "id": "console-survey-2026-12-30/6a24b954a9c4/managed_support",
+      "mode": "managed_support",
+      "scope": "page",
+      "status": "page-rendered",
+      "template": "/web/workspaces/web-app-and-api-protection/namespaces/{ns}/references/attack_signatures",
+      "context": null,
+      "summary": "Rendered the list and verified 973 native Next actions, covering all 974 pages with complete response evidence."
+    },
+    {
+      "id": "console-survey-2026-12-30/89320b4bf008/direct",
+      "mode": "direct",
+      "scope": "page",
+      "status": "page-rendered",
+      "template": "/web/workspaces/multi-cloud-app-connect/namespaces/default/overview/applications/dashboard",
+      "context": null,
+      "summary": "Rendered the dashboard and verified ten tab changes scoped to their widget headings, with complete response evidence."
+    },
+    {
+      "id": "console-survey-2026-12-30/89320b4bf008/managed_support",
+      "mode": "managed_support",
+      "scope": "page",
+      "status": "page-rendered",
+      "template": "/web/workspaces/multi-cloud-app-connect/namespaces/default/overview/applications/dashboard",
+      "context": null,
+      "summary": "Rendered the dashboard and verified ten tab changes scoped to their widget headings, with complete response evidence."
+    },
+    {
+      "id": "console-survey-2026-12-30/9a1c64b21bc1/direct",
+      "mode": "direct",
+      "scope": "page",
+      "status": "page-rendered",
+      "template": "/web/workspaces/multi-cloud-app-connect/namespaces/{ns}/overview/applications/dashboard",
+      "context": null,
+      "summary": "Rendered the dashboard and verified ten tab changes scoped to their widget headings, with complete response evidence."
+    },
+    {
+      "id": "console-survey-2026-12-30/9a1c64b21bc1/managed_support",
+      "mode": "managed_support",
+      "scope": "page",
+      "status": "page-rendered",
+      "template": "/web/workspaces/multi-cloud-app-connect/namespaces/{ns}/overview/applications/dashboard",
+      "context": null,
+      "summary": "Rendered the dashboard and verified ten tab changes scoped to their widget headings, with complete response evidence."
+    },
+    {
+      "id": "console-survey-2026-12-30/db6162c1a400/direct",
+      "mode": "direct",
+      "scope": "page",
+      "status": "page-rendered",
+      "template": "/web/workspaces/web-app-and-api-protection/namespaces/default/references/attack_signatures",
+      "context": null,
+      "summary": "Rendered the list and verified 973 native Next actions, covering all 974 pages with complete response evidence."
+    },
+    {
+      "id": "console-survey-2026-12-30/db6162c1a400/managed_support",
+      "mode": "managed_support",
+      "scope": "page",
+      "status": "page-rendered",
+      "template": "/web/workspaces/web-app-and-api-protection/namespaces/default/references/attack_signatures",
+      "context": null,
+      "summary": "Rendered the list and verified 973 native Next actions, covering all 974 pages with complete response evidence."
+    }
+  ]
+}
