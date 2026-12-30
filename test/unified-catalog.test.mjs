@@ -7,7 +7,7 @@ import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import { buildRelease } from "../tools/build-catalog-release.mjs";
 import { sha256 } from "../tools/console-link-model.mjs";
-import { buildCatalog } from "../tools/unified-catalog.mjs";
+import { buildCatalog, catalogSchema } from "../tools/unified-catalog.mjs";
 import { lookup, renderRoute, verifiedLink } from "../tools/console-links.mjs";
 
 const catalog = buildCatalog();
@@ -132,6 +132,42 @@ test("builds byte-identical releases with a self-contained schema and complete J
 	} finally {
 		rmSync(directory, { recursive: true, force: true });
 	}
+});
+
+test("publishes scoped popup behavior for browser automations", () => {
+	const surfaces = [
+		["Notification toast", "toast", "dismiss-and-retry", "visible"],
+		["Support", "flyout", "stop-branch", "new-visible-controls"],
+		["Notifications", "modeless-panel", "stop-branch", "visible-panel"],
+		["HTTP Load Balancer View", "view-drawer", "stop-branch", "visible-subject-and-exact-read"],
+	];
+	for (const mode of ["direct", "managed_support"]) {
+		for (const [label, kind, action, readiness] of surfaces) {
+			const matches = lookup(catalog, { label, mode }).filter(({ control }) => control?.popup?.kind === kind);
+			assert.equal(matches.length, 1, `${mode} ${kind}`);
+			const [match] = matches;
+			assert.equal(match.route, null);
+			assert.equal(match.control.popup.readiness, readiness);
+			assert.equal(match.control.popup.obstruction.action, action);
+			assert.ok(catalog.routes.some(({ id }) => id === match.control.parent.route_id));
+			assert.equal(match.evidence[mode].observations[0].source, "console-popup-2026-12-30");
+		}
+	}
+	const toast = catalog.controls.find(({ popup }) => popup?.kind === "toast").popup;
+	assert.equal(toast.selector, "vsui-toast-notification");
+	assert.deepEqual(toast.obstruction.close, {
+		selector: "button.close-notification",
+		descendant: ".close-notification-icon.vsi-close_xs",
+	});
+	assert.deepEqual(toast.obstruction.checks, ["target-hit-test", "table-changed"]);
+	assert.equal(toast.obstruction.attempts, 1);
+	const unsafe = structuredClone(catalog);
+	unsafe.controls.find(({ popup }) => popup?.kind === "flyout").popup.obstruction = toast.obstruction;
+	const ajv = new Ajv2020({ allErrors: true, strict: false });
+	addFormats(ajv);
+	const validate = ajv.compile(catalogSchema());
+	assert.equal(validate(unsafe), false);
+	assert.ok(validate.errors.some(({ instancePath }) => instancePath.includes("/popup/obstruction")));
 });
 
 test("publishes structured route, screen, form, and workflow metadata", () => {

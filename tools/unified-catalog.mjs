@@ -37,6 +37,7 @@ export function catalogSchema() {
 		"route.schema.json": "screen_definition",
 		"resource.schema.json": "resource_definition",
 		"workflow.schema.json": "workflow_definition",
+		"popup.schema.json": "popup",
 	};
 	const rewrite = (value, component) => {
 		if (Array.isArray(value)) return value.map((entry) => rewrite(entry, component));
@@ -56,9 +57,10 @@ export function catalogSchema() {
 	return schema;
 }
 
-function schemaCheck(data, schema) {
+function schemaCheck(data, schema, references = []) {
 	const ajv = new Ajv2020({ allErrors: true, strict: false });
 	addFormats(ajv);
+	for (const reference of references) ajv.addSchema(reference);
 	const verify = ajv.compile(schema);
 	assert.ok(verify(data), ajv.errorsText(verify.errors).slice(0, 4000));
 }
@@ -377,12 +379,14 @@ export function buildCatalog(revision) {
 			if (entry.status === "redirect") relate("redirect", route_id, destination_route_id, entry.mode, entry.id);
 		}
 		for (const entry of receipt.controls ?? []) {
+			if (entry.popup) assert.ok(routes.has(routeId(entry.parent_template)), entry.id);
 			const route_id = ensure(entry.parent_template, entry.workspace);
 			const destination_route_id = ensure(entry.destination, entry.workspace);
 			const id = `${entry.id}/control`;
 			controls.push({ id, workspace: entry.workspace, label: entry.label, type: entry.type, modes: [entry.mode],
 				destinations: modeMap((mode) => mode === entry.mode ? destination_route_id : null),
-				parent: { label: entry.parent_label, route_id } });
+				parent: { label: entry.parent_label, route_id },
+				...(entry.popup ? { popup: entry.popup } : {}) });
 			observe(entry.id, receipt.source.id, entry.mode, "control", entry.status, route_id ?? destination_route_id,
 				file, entry.id, entry.summary, { control_id: id, destination_route_id, context: entry.context });
 			if (entry.type === "tab") relate("tab-destination", route_id, destination_route_id, entry.mode, entry.id);
@@ -450,9 +454,10 @@ export function buildCatalog(revision) {
 
 function datedReceipts() {
 	const schema = json("schemas/catalog-observation.schema.json");
+	const popup = json("schemas/popup.schema.json");
 	return entries("evidence/observations", ".json").map((file) => {
 		const receipt = json(file);
-		schemaCheck(receipt, schema);
+		schemaCheck(receipt, schema, [popup]);
 		assert.equal(basename(file).slice(0, 10), receipt.source.date, file);
 		return [file, receipt];
 	});

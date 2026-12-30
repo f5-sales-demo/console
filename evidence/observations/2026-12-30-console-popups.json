@@ -1,0 +1,196 @@
+{
+  "source": {
+    "id": "console-popup-2026-12-30",
+    "description": "Read-only Chrome survey of Console popup behavior in operating and managed-support contexts",
+    "date": "2026-12-30"
+  },
+  "observations": [],
+  "controls": [
+    {
+      "id": "console-popup-2026-12-30/notification-toast/direct",
+      "mode": "direct",
+      "workspace": "multi-cloud-network-connect",
+      "label": "Notification toast",
+      "type": "panel",
+      "status": "same-route-control-exercised",
+      "parent_label": "Native pagination",
+      "context": null,
+      "summary": "A fixed toast covered Next at both tested viewport sizes. Its Close control restored the hit test and the table advanced twice.",
+      "parent_template": "/web/workspaces/multi-cloud-network-connect/manage/site_management/cloud_sites/securemesh_site_v2",
+      "popup": {
+        "kind": "toast",
+        "trigger": "incidental",
+        "selector": "vsui-toast-notification",
+        "readiness": "visible",
+        "obstruction": {
+          "action": "dismiss-and-retry",
+          "covered_control": "native-pager",
+          "close": {
+            "selector": "button.close-notification",
+            "descendant": ".close-notification-icon.vsi-close_xs"
+          },
+          "attempts": 1,
+          "checks": [
+            "target-hit-test",
+            "table-changed"
+          ]
+        }
+      }
+    },
+    {
+      "id": "console-popup-2026-12-30/notification-toast/managed_support",
+      "mode": "managed_support",
+      "workspace": "multi-cloud-network-connect",
+      "label": "Notification toast",
+      "type": "panel",
+      "status": "same-route-control-exercised",
+      "parent_label": "Native pagination",
+      "context": null,
+      "summary": "A fixed toast covered Next at both tested viewport sizes. Its Close control restored the hit test and the table advanced twice.",
+      "parent_template": "/web/workspaces/multi-cloud-network-connect/manage/site_management/cloud_sites/securemesh_site_v2",
+      "popup": {
+        "kind": "toast",
+        "trigger": "incidental",
+        "selector": "vsui-toast-notification",
+        "readiness": "visible",
+        "obstruction": {
+          "action": "dismiss-and-retry",
+          "covered_control": "native-pager",
+          "close": {
+            "selector": "button.close-notification",
+            "descendant": ".close-notification-icon.vsi-close_xs"
+          },
+          "attempts": 1,
+          "checks": [
+            "target-hit-test",
+            "table-changed"
+          ]
+        }
+      }
+    },
+    {
+      "id": "console-popup-2026-12-30/support-flyout/direct",
+      "mode": "direct",
+      "workspace": "administration",
+      "label": "Support",
+      "type": "group",
+      "status": "same-route-control-exercised",
+      "parent_label": "Console header",
+      "context": null,
+      "summary": "Activating Support exposed visible destination controls in the flyout.",
+      "parent_template": "/web/home",
+      "popup": {
+        "kind": "flyout",
+        "trigger": "open-control",
+        "readiness": "new-visible-controls",
+        "obstruction": {
+          "action": "stop-branch"
+        }
+      }
+    },
+    {
+      "id": "console-popup-2026-12-30/support-flyout/managed_support",
+      "mode": "managed_support",
+      "workspace": "administration",
+      "label": "Support",
+      "type": "group",
+      "status": "same-route-control-exercised",
+      "parent_label": "Console header",
+      "context": null,
+      "summary": "Activating Support exposed visible destination controls in the flyout.",
+      "parent_template": "/web/home",
+      "popup": {
+        "kind": "flyout",
+        "trigger": "open-control",
+        "readiness": "new-visible-controls",
+        "obstruction": {
+          "action": "stop-branch"
+        }
+      }
+    },
+    {
+      "id": "console-popup-2026-12-30/notification-panel/direct",
+      "mode": "direct",
+      "workspace": "multi-cloud-network-connect",
+      "label": "Notifications",
+      "type": "panel",
+      "status": "same-route-control-exercised",
+      "parent_label": "Console header",
+      "context": null,
+      "summary": "The notification control opened a visible modeless panel containing the notification component.",
+      "parent_template": "/web/workspaces/multi-cloud-network-connect/manage/nfv_services",
+      "popup": {
+        "kind": "modeless-panel",
+        "trigger": "open-control",
+        "selector": "vsui-side-modeless[role=\"dialog\"]:has(ui-collapsible-notification-component)",
+        "readiness": "visible-panel",
+        "obstruction": {
+          "action": "stop-branch"
+        }
+      }
+    },
+    {
+      "id": "console-popup-2026-12-30/notification-panel/managed_support",
+      "mode": "managed_support",
+      "workspace": "multi-cloud-network-connect",
+      "label": "Notifications",
+      "type": "panel",
+      "status": "same-route-control-exercised",
+      "parent_label": "Console header",
+      "context": null,
+      "summary": "The notification control opened a visible modeless panel containing the notification component.",
+      "parent_template": "/web/workspaces/multi-cloud-network-connect/manage/nfv_services",
+      "popup": {
+        "kind": "modeless-panel",
+        "trigger": "open-control",
+        "selector": "vsui-side-modeless[role=\"dialog\"]:has(ui-collapsible-notification-component)",
+        "readiness": "visible-panel",
+        "obstruction": {
+          "action": "stop-branch"
+        }
+      }
+    },
+    {
+      "id": "console-popup-2026-12-30/http-load-balancer-drawer/direct",
+      "mode": "direct",
+      "workspace": "distributed-apps",
+      "label": "HTTP Load Balancer View",
+      "type": "panel",
+      "status": "same-route-control-exercised",
+      "parent_label": "HTTP Load Balancers",
+      "context": null,
+      "summary": "The View drawer displayed the selected object, issued its exact documented GET, and settled the Visualization tab.",
+      "parent_template": "/web/workspaces/distributed-apps/namespaces/{ns}/load_balancers/http(overlay:object-editor;mode=view;name={name};namespace={ns};objectType=http_loadbalancer)",
+      "popup": {
+        "kind": "view-drawer",
+        "trigger": "view-route",
+        "selector": "vs-stellar-object-editor-overlay",
+        "readiness": "visible-subject-and-exact-read",
+        "obstruction": {
+          "action": "stop-branch"
+        }
+      }
+    },
+    {
+      "id": "console-popup-2026-12-30/http-load-balancer-drawer/managed_support",
+      "mode": "managed_support",
+      "workspace": "distributed-apps",
+      "label": "HTTP Load Balancer View",
+      "type": "panel",
+      "status": "same-route-control-exercised",
+      "parent_label": "HTTP Load Balancers",
+      "context": null,
+      "summary": "The View drawer displayed the selected object, issued its exact documented GET, and settled the Visualization tab.",
+      "parent_template": "/web/workspaces/distributed-apps/namespaces/{ns}/load_balancers/http(overlay:object-editor;mode=view;name={name};namespace={ns};objectType=http_loadbalancer)",
+      "popup": {
+        "kind": "view-drawer",
+        "trigger": "view-route",
+        "selector": "vs-stellar-object-editor-overlay",
+        "readiness": "visible-subject-and-exact-read",
+        "obstruction": {
+          "action": "stop-branch"
+        }
+      }
+    }
+  ]
+}

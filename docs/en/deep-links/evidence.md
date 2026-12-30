@@ -37,6 +37,28 @@ reported. The earlier ledger remains visible when a later check supplies stronge
 probes record HTTP 200 or 403 for the corresponding API list in each context. For example, row 39 returned 403 in
 primary and 200 in demo. List authorization and rendering a matching object editor are separate checks.
 
+## Popup behavior for automations
+
+The generated catalog attaches a `popup` object to verified controls. Use the control's access mode and
+parent route to choose the observation. The `trigger`, `selector`, and `readiness` fields describe when to
+wait for the UI. The `obstruction` field describes the verified recovery or tells the automation to stop
+the affected branch. The lookup command returns the contract with the same-page control.
+
+```sh
+npm run catalog:lookup -- ./catalog.json --label "Notification toast" --mode direct
+```
+
+| Surface | Browser state to verify |
+| --- | --- |
+| Notification toast | Confirm the visible toast is the element covering the native pager. Click its dedicated Close button once, hit-test Next again, and verify a table change after clicking it. |
+| Support flyout | Activate Support and wait for new visible destination controls. |
+| Modeless notifications | Activate the notification control and wait for the visible panel containing the notification component. |
+| Read-only object drawer | Open the view route and verify the visible subject and its exact documented object read. |
+
+Use hit testing before a pointer action. When the target remains obstructed or its readiness condition
+doesn't settle, record the gap and stop that branch. The observations preserve the tested routes and
+access modes. [Popup observations](https://github.com/f5-sales-demo/console/blob/main/evidence/observations/2026-12-30-console-popups.json)
+
 ## Corrections and withheld routes
 
 The corrected snapshot retains 624 rows. It carries 13 changes, removes 13 rows for broken or misclassified destinations, and withholds 29 editor templates with unresolved managed-support subjects.
