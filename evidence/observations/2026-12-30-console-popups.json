@@ -30,10 +30,7 @@
             "descendant": ".close-notification-icon.vsi-close_xs"
           },
           "attempts": 1,
-          "checks": [
-            "target-hit-test",
-            "table-changed"
-          ]
+          "checks": ["target-hit-test", "table-changed"]
         }
       }
     },
@@ -61,10 +58,7 @@
             "descendant": ".close-notification-icon.vsi-close_xs"
           },
           "attempts": 1,
-          "checks": [
-            "target-hit-test",
-            "table-changed"
-          ]
+          "checks": ["target-hit-test", "table-changed"]
         }
       }
     },

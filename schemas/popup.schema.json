@@ -4,39 +4,20 @@
   "title": "Observed Console popup behavior",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "kind",
-    "trigger",
-    "readiness",
-    "obstruction"
-  ],
+  "required": ["kind", "trigger", "readiness", "obstruction"],
   "properties": {
     "kind": {
-      "enum": [
-        "toast",
-        "flyout",
-        "modeless-panel",
-        "view-drawer"
-      ]
+      "enum": ["toast", "flyout", "modeless-panel", "view-drawer"]
     },
     "trigger": {
-      "enum": [
-        "incidental",
-        "open-control",
-        "view-route"
-      ]
+      "enum": ["incidental", "open-control", "view-route"]
     },
     "selector": {
       "type": "string",
       "minLength": 1
     },
     "readiness": {
-      "enum": [
-        "visible",
-        "new-visible-controls",
-        "visible-panel",
-        "visible-subject-and-exact-read"
-      ]
+      "enum": ["visible", "new-visible-controls", "visible-panel", "visible-subject-and-exact-read"]
     },
     "obstruction": {
       "type": "object"
@@ -52,9 +33,7 @@
         }
       },
       "then": {
-        "required": [
-          "selector"
-        ],
+        "required": ["selector"],
         "properties": {
           "trigger": {
             "const": "incidental"
@@ -99,9 +78,7 @@
         }
       },
       "then": {
-        "required": [
-          "selector"
-        ],
+        "required": ["selector"],
         "properties": {
           "trigger": {
             "const": "open-control"
@@ -124,9 +101,7 @@
         }
       },
       "then": {
-        "required": [
-          "selector"
-        ],
+        "required": ["selector"],
         "properties": {
           "trigger": {
             "const": "view-route"
@@ -145,9 +120,7 @@
     "stopBranch": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "action"
-      ],
+      "required": ["action"],
       "properties": {
         "action": {
           "const": "stop-branch"
@@ -157,13 +130,7 @@
     "dismissAndRetry": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "action",
-        "covered_control",
-        "close",
-        "attempts",
-        "checks"
-      ],
+      "required": ["action", "covered_control", "close", "attempts", "checks"],
       "properties": {
         "action": {
           "const": "dismiss-and-retry"
@@ -174,10 +141,7 @@
         "close": {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "selector",
-            "descendant"
-          ],
+          "required": ["selector", "descendant"],
           "properties": {
             "selector": {
               "type": "string",
@@ -193,10 +157,7 @@
           "const": 1
         },
         "checks": {
-          "const": [
-            "target-hit-test",
-            "table-changed"
-          ]
+          "const": ["target-hit-test", "table-changed"]
         }
       }
     }
