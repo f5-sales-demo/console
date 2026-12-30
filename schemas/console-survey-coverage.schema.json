@@ -1,0 +1,256 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Console survey coverage",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "issue",
+    "checkpointSnapshotUtc",
+    "managedPeerReopensUtc",
+    "publishedCatalogue",
+    "publishedTemplates",
+    "discoveredTemplates",
+    "summary",
+    "routes"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "../../schemas/console-survey-coverage.schema.json"
+    },
+    "issue": {
+      "const": 680
+    },
+    "checkpointSnapshotUtc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "managedPeerReopensUtc": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "publishedCatalogue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["release", "revision", "catalogSha256"],
+      "properties": {
+        "release": {
+          "pattern": "^catalog-v[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "type": "string"
+        },
+        "revision": {
+          "pattern": "^[0-9a-f]{40}$",
+          "type": "string"
+        },
+        "catalogSha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      }
+    },
+    "publishedTemplates": {
+      "$ref": "#/$defs/count"
+    },
+    "discoveredTemplates": {
+      "$ref": "#/$defs/count"
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["direct", "managed_support"],
+      "properties": {
+        "direct": {
+          "$ref": "#/$defs/modeSummary"
+        },
+        "managed_support": {
+          "$ref": "#/$defs/modeSummary"
+        }
+      }
+    },
+    "routes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/route"
+      }
+    }
+  },
+  "$defs": {
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "outcome": {
+      "enum": [
+        "response-inspected",
+        "page-rendered",
+        "subject-verified",
+        "subject-unconfirmed",
+        "redirect",
+        "access-denied",
+        "unavailable",
+        "fixture-unavailable",
+        "policy-blocked",
+        "rate-limited",
+        "inconclusive"
+      ]
+    },
+    "claimId": {
+      "type": "string",
+      "pattern": "^(?:route-[0-9a-f]{20}|discovery-[0-9]{3,})$"
+    },
+    "modeSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primaryOutcomes",
+        "checkpointPrimaryEvidenceGaps",
+        "primaryEvidenceGaps",
+        "sameScopedLandingCorroboratedByDiscovery",
+        "replayConflicts",
+        "independentManagedReopens"
+      ],
+      "properties": {
+        "primaryOutcomes": {
+          "type": "object",
+          "propertyNames": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/outcome"
+              },
+              {
+                "const": "not-recorded"
+              }
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/count"
+          }
+        },
+        "checkpointPrimaryEvidenceGaps": {
+          "$ref": "#/$defs/count"
+        },
+        "primaryEvidenceGaps": {
+          "$ref": "#/$defs/count"
+        },
+        "sameScopedLandingCorroboratedByDiscovery": {
+          "$ref": "#/$defs/count"
+        },
+        "replayConflicts": {
+          "$ref": "#/$defs/count"
+        },
+        "independentManagedReopens": {
+          "$ref": "#/$defs/count"
+        }
+      }
+    },
+    "visit": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["outcome", "interactions", "responses", "destinationId"],
+          "properties": {
+            "outcome": {
+              "$ref": "#/$defs/outcome"
+            },
+            "interactions": {
+              "enum": [null, "complete", "pending", "unavailable"]
+            },
+            "responses": {
+              "enum": [null, "complete", "gap"]
+            },
+            "destinationId": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/claimId"
+                },
+                {
+                  "enum": [null, "not-in-report"]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "mode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "initial",
+        "independentReplay",
+        "discovery",
+        "replayConflict",
+        "retryScheduled",
+        "primaryEvidenceGap",
+        "sameScopedLandingCorroboratedByDiscovery"
+      ],
+      "properties": {
+        "source": {
+          "enum": ["checkpoint", "independent-managed-reopen", "not-recorded"]
+        },
+        "initial": {
+          "$ref": "#/$defs/visit"
+        },
+        "independentReplay": {
+          "$ref": "#/$defs/visit"
+        },
+        "discovery": {
+          "$ref": "#/$defs/visit"
+        },
+        "replayConflict": {
+          "type": "boolean"
+        },
+        "retryScheduled": {
+          "type": "boolean"
+        },
+        "primaryEvidenceGap": {
+          "type": "boolean"
+        },
+        "sameScopedLandingCorroboratedByDiscovery": {
+          "type": "boolean"
+        }
+      }
+    },
+    "route": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "direct", "managed_support"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/claimId"
+        },
+        "publishedTemplate": {
+          "type": "string",
+          "pattern": "^/web/[^\\s]+$"
+        },
+        "direct": {
+          "$ref": "#/$defs/mode"
+        },
+        "managed_support": {
+          "$ref": "#/$defs/mode"
+        }
+      },
+      "if": {
+        "properties": {
+          "id": {
+            "pattern": "^route-"
+          }
+        }
+      },
+      "then": {
+        "required": ["publishedTemplate"]
+      },
+      "else": {
+        "not": {
+          "required": ["publishedTemplate"]
+        }
+      }
+    }
+  }
+}

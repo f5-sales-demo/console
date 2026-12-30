@@ -48,6 +48,12 @@ The lookup prints evidence references and their original status for each access 
 mode, and `--values` pointing to a private local JSON file. See the
 [typed values and examples](../route-templates/#build-a-link-with-the-lookup-command).
 
+## Inspect survey coverage
+
+The route-by-mode coverage report records direct and managed-support outcomes for published templates and
+additional discovery candidates. It keeps initial navigation, independent replays, discovery, and
+evidence gaps distinct. [Survey coverage](https://github.com/f5-sales-demo/console/blob/main/evidence/coverage/README.md)
+
 ## Inspect the historical source
 
 The frozen [baseline JSON](https://github.com/f5-sales-demo/console/blob/main/vendor/console-links/catalog.json),
