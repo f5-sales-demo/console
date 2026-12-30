@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "popup.schema.json",
+  "title": "Observed Console popup behavior",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "trigger", "readiness", "obstruction"],
+  "properties": {
+    "kind": {
+      "enum": ["toast", "flyout", "modeless-panel", "view-drawer"]
+    },
+    "trigger": {
+      "enum": ["incidental", "open-control", "view-route"]
+    },
+    "selector": {
+      "type": "string",
+      "minLength": 1
+    },
+    "readiness": {
+      "enum": ["visible", "new-visible-controls", "visible-panel", "visible-subject-and-exact-read"]
+    },
+    "obstruction": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "toast"
+          }
+        }
+      },
+      "then": {
+        "required": ["selector"],
+        "properties": {
+          "trigger": {
+            "const": "incidental"
+          },
+          "readiness": {
+            "const": "visible"
+          },
+          "obstruction": {
+            "$ref": "#/$defs/dismissAndRetry"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "flyout"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "trigger": {
+            "const": "open-control"
+          },
+          "readiness": {
+            "const": "new-visible-controls"
+          },
+          "obstruction": {
+            "$ref": "#/$defs/stopBranch"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "modeless-panel"
+          }
+        }
+      },
+      "then": {
+        "required": ["selector"],
+        "properties": {
+          "trigger": {
+            "const": "open-control"
+          },
+          "readiness": {
+            "const": "visible-panel"
+          },
+          "obstruction": {
+            "$ref": "#/$defs/stopBranch"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "view-drawer"
+          }
+        }
+      },
+      "then": {
+        "required": ["selector"],
+        "properties": {
+          "trigger": {
+            "const": "view-route"
+          },
+          "readiness": {
+            "const": "visible-subject-and-exact-read"
+          },
+          "obstruction": {
+            "$ref": "#/$defs/stopBranch"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "stopBranch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action"],
+      "properties": {
+        "action": {
+          "const": "stop-branch"
+        }
+      }
+    },
+    "dismissAndRetry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "covered_control", "close", "attempts", "checks"],
+      "properties": {
+        "action": {
+          "const": "dismiss-and-retry"
+        },
+        "covered_control": {
+          "const": "native-pager"
+        },
+        "close": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["selector", "descendant"],
+          "properties": {
+            "selector": {
+              "type": "string",
+              "minLength": 1
+            },
+            "descendant": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "attempts": {
+          "const": 1
+        },
+        "checks": {
+          "const": ["target-hit-test", "table-changed"]
+        }
+      }
+    }
+  }
+}

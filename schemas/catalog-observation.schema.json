@@ -218,6 +218,9 @@
           "status": {
             "enum": ["navigation-observed", "same-route-control-exercised", "control-visible", "selected-on-landing"]
           },
+          "popup": {
+            "$ref": "popup.schema.json"
+          },
           "parent_label": {
             "type": ["string", "null"]
           },
@@ -238,6 +241,18 @@
           }
         },
         "allOf": [
+          {
+            "if": {
+              "required": ["popup"]
+            },
+            "then": {
+              "properties": {
+                "status": {
+                  "const": "same-route-control-exercised"
+                }
+              }
+            }
+          },
           {
             "if": {
               "properties": {
