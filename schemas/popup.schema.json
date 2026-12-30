@@ -39,66 +39,7 @@
       ]
     },
     "obstruction": {
-      "oneOf": [
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "action"
-          ],
-          "properties": {
-            "action": {
-              "const": "stop-branch"
-            }
-          }
-        },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "action",
-            "covered_control",
-            "close",
-            "attempts",
-            "checks"
-          ],
-          "properties": {
-            "action": {
-              "const": "dismiss-and-retry"
-            },
-            "covered_control": {
-              "const": "native-pager"
-            },
-            "close": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "selector",
-                "descendant"
-              ],
-              "properties": {
-                "selector": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "descendant": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              }
-            },
-            "attempts": {
-              "const": 1
-            },
-            "checks": {
-              "const": [
-                "target-hit-test",
-                "table-changed"
-              ]
-            }
-          }
-        }
-      ]
+      "type": "object"
     }
   },
   "allOf": [
@@ -122,50 +63,7 @@
             "const": "visible"
           },
           "obstruction": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "action",
-              "covered_control",
-              "close",
-              "attempts",
-              "checks"
-            ],
-            "properties": {
-              "action": {
-                "const": "dismiss-and-retry"
-              },
-              "covered_control": {
-                "const": "native-pager"
-              },
-              "close": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "selector",
-                  "descendant"
-                ],
-                "properties": {
-                  "selector": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "descendant": {
-                    "type": "string",
-                    "minLength": 1
-                  }
-                }
-              },
-              "attempts": {
-                "const": 1
-              },
-              "checks": {
-                "const": [
-                  "target-hit-test",
-                  "table-changed"
-                ]
-              }
-            }
+            "$ref": "#/$defs/dismissAndRetry"
           }
         }
       }
@@ -187,16 +85,7 @@
             "const": "new-visible-controls"
           },
           "obstruction": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "action"
-            ],
-            "properties": {
-              "action": {
-                "const": "stop-branch"
-              }
-            }
+            "$ref": "#/$defs/stopBranch"
           }
         }
       }
@@ -221,16 +110,7 @@
             "const": "visible-panel"
           },
           "obstruction": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "action"
-            ],
-            "properties": {
-              "action": {
-                "const": "stop-branch"
-              }
-            }
+            "$ref": "#/$defs/stopBranch"
           }
         }
       }
@@ -255,19 +135,70 @@
             "const": "visible-subject-and-exact-read"
           },
           "obstruction": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "action"
-            ],
-            "properties": {
-              "action": {
-                "const": "stop-branch"
-              }
-            }
+            "$ref": "#/$defs/stopBranch"
           }
         }
       }
     }
-  ]
+  ],
+  "$defs": {
+    "stopBranch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action"
+      ],
+      "properties": {
+        "action": {
+          "const": "stop-branch"
+        }
+      }
+    },
+    "dismissAndRetry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action",
+        "covered_control",
+        "close",
+        "attempts",
+        "checks"
+      ],
+      "properties": {
+        "action": {
+          "const": "dismiss-and-retry"
+        },
+        "covered_control": {
+          "const": "native-pager"
+        },
+        "close": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "selector",
+            "descendant"
+          ],
+          "properties": {
+            "selector": {
+              "type": "string",
+              "minLength": 1
+            },
+            "descendant": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "attempts": {
+          "const": 1
+        },
+        "checks": {
+          "const": [
+            "target-hit-test",
+            "table-changed"
+          ]
+        }
+      }
+    }
+  }
 }
