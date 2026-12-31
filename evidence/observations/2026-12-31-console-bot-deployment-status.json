@@ -1,0 +1,45 @@
+{
+  "source": {
+    "id": "console-bot-deployment-status-2026-12-31",
+    "date": "2026-12-31",
+    "description": "Controlled read-only Chrome visits using Console catalogue v1.3.0 and the scoped Bot Deployment Status readiness check merged in xcsh PR #7139"
+  },
+  "observations": [
+    {
+      "id": "console-bot-deployment-status-2026-12-31/fixed/direct",
+      "mode": "direct",
+      "scope": "page",
+      "status": "page-rendered",
+      "template": "/web/workspaces/bot-defense/namespaces/default/manage/bot-policies/bot-deployment-status",
+      "context": null,
+      "summary": "The page displayed the stable eight-column Bot Deployment Status table in the default namespace. The scoped ListBotDeployments GET returned HTTP 200 with fully inspected JSON."
+    },
+    {
+      "id": "console-bot-deployment-status-2026-12-31/fixed/managed_support",
+      "mode": "managed_support",
+      "scope": "page",
+      "status": "page-rendered",
+      "template": "/web/workspaces/bot-defense/namespaces/default/manage/bot-policies/bot-deployment-status",
+      "context": null,
+      "summary": "The page displayed the stable eight-column Bot Deployment Status table in the default namespace. The scoped ListBotDeployments GET returned HTTP 200 with fully inspected JSON."
+    },
+    {
+      "id": "console-bot-deployment-status-2026-12-31/parameterized/direct",
+      "mode": "direct",
+      "scope": "page",
+      "status": "page-rendered",
+      "template": "/web/workspaces/bot-defense/namespaces/{ns}/manage/bot-policies/bot-deployment-status",
+      "context": null,
+      "summary": "A fresh browser visit bound the namespace parameter to default and displayed the stable eight-column Bot Deployment Status table. The scoped ListBotDeployments GET returned HTTP 200 with fully inspected JSON."
+    },
+    {
+      "id": "console-bot-deployment-status-2026-12-31/parameterized/managed_support",
+      "mode": "managed_support",
+      "scope": "page",
+      "status": "page-rendered",
+      "template": "/web/workspaces/bot-defense/namespaces/{ns}/manage/bot-policies/bot-deployment-status",
+      "context": null,
+      "summary": "A fresh browser visit bound the namespace parameter to default and displayed the stable eight-column Bot Deployment Status table. The scoped ListBotDeployments GET returned HTTP 200 with fully inspected JSON."
+    }
+  ]
+}
