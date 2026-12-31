@@ -1,0 +1,308 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Console survey coverage across namespaces",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "issue",
+    "publishedCatalogue",
+    "surveySources",
+    "plannedSeedVisits",
+    "recordedScopes",
+    "abstractedUnmatchedTemplates",
+    "legacyBaseline",
+    "scopeSummary",
+    "routes"
+  ],
+  "properties": {
+    "issue": {
+      "const": 697
+    },
+    "publishedCatalogue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision",
+        "sha256"
+      ],
+      "properties": {
+        "revision": {
+          "$ref": "#/$defs/commit"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "surveySources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/commit"
+      }
+    },
+    "plannedSeedVisits": {
+      "$ref": "#/$defs/count"
+    },
+    "recordedScopes": {
+      "$ref": "#/$defs/count"
+    },
+    "abstractedUnmatchedTemplates": {
+      "$ref": "#/$defs/count"
+    },
+    "legacyBaseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "direct",
+        "managed_support"
+      ],
+      "properties": {
+        "direct": {
+          "$ref": "#/$defs/legacyComparison"
+        },
+        "managed_support": {
+          "$ref": "#/$defs/legacyComparison"
+        }
+      }
+    },
+    "scopeSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "direct",
+        "managed_support"
+      ],
+      "properties": {
+        "direct": {
+          "$ref": "#/$defs/scopeSummary"
+        },
+        "managed_support": {
+          "$ref": "#/$defs/scopeSummary"
+        }
+      }
+    },
+    "routes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/publishedRoute"
+          },
+          {
+            "$ref": "#/$defs/discovery"
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "outcomes",
+        "primaryEvidenceGaps",
+        "replayConflicts"
+      ],
+      "properties": {
+        "total": {
+          "$ref": "#/$defs/count"
+        },
+        "outcomes": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "response-inspected",
+              "page-rendered",
+              "subject-verified",
+              "subject-unconfirmed",
+              "redirect",
+              "access-denied",
+              "unavailable",
+              "fixture-unavailable",
+              "policy-blocked",
+              "rate-limited",
+              "inconclusive"
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/count"
+          }
+        },
+        "primaryEvidenceGaps": {
+          "$ref": "#/$defs/count"
+        },
+        "replayConflicts": {
+          "$ref": "#/$defs/count"
+        }
+      }
+    },
+    "scopeSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "namespaces",
+        "total",
+        "outcomes",
+        "primaryEvidenceGaps",
+        "replayConflicts"
+      ],
+      "properties": {
+        "namespaces": {
+          "$ref": "#/$defs/count"
+        },
+        "total": {
+          "$ref": "#/$defs/count"
+        },
+        "outcomes": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "response-inspected",
+              "page-rendered",
+              "subject-verified",
+              "subject-unconfirmed",
+              "redirect",
+              "access-denied",
+              "unavailable",
+              "fixture-unavailable",
+              "policy-blocked",
+              "rate-limited",
+              "inconclusive"
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/count"
+          }
+        },
+        "primaryEvidenceGaps": {
+          "$ref": "#/$defs/count"
+        },
+        "replayConflicts": {
+          "$ref": "#/$defs/count"
+        }
+      }
+    },
+    "legacyComparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "historicalCount",
+        "matchedCount",
+        "historicalGaps",
+        "priorGapsOnMatchedRoutes",
+        "currentGapsOnMatchedRoutes"
+      ],
+      "properties": {
+        "historicalCount": {
+          "$ref": "#/$defs/count"
+        },
+        "matchedCount": {
+          "$ref": "#/$defs/count"
+        },
+        "historicalGaps": {
+          "$ref": "#/$defs/count"
+        },
+        "priorGapsOnMatchedRoutes": {
+          "$ref": "#/$defs/count"
+        },
+        "currentGapsOnMatchedRoutes": {
+          "$ref": "#/$defs/count"
+        }
+      }
+    },
+    "publishedRoute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "publishedTemplate",
+        "modes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^route-[a-f0-9]{20}$"
+        },
+        "publishedTemplate": {
+          "type": "string",
+          "pattern": "^/web/"
+        },
+        "modes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "direct",
+            "managed_support"
+          ],
+          "properties": {
+            "direct": {
+              "$ref": "#/$defs/routeMode"
+            },
+            "managed_support": {
+              "$ref": "#/$defs/routeMode"
+            }
+          }
+        }
+      }
+    },
+    "discovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "modes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^discovery-[0-9]{3,}$"
+        },
+        "modes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "direct",
+            "managed_support"
+          ],
+          "properties": {
+            "direct": {
+              "$ref": "#/$defs/routeMode"
+            },
+            "managed_support": {
+              "$ref": "#/$defs/routeMode"
+            }
+          }
+        }
+      }
+    },
+    "routeMode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenantAndFixed",
+        "expandedNamespaces"
+      ],
+      "properties": {
+        "tenantAndFixed": {
+          "$ref": "#/$defs/counts"
+        },
+        "expandedNamespaces": {
+          "$ref": "#/$defs/counts"
+        }
+      }
+    }
+  }
+}
