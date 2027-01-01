@@ -21,10 +21,7 @@
     "publishedCatalogue": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "revision",
-        "sha256"
-      ],
+      "required": ["revision", "sha256"],
       "properties": {
         "revision": {
           "$ref": "#/$defs/commit"
@@ -54,10 +51,7 @@
     "legacyBaseline": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "direct",
-        "managed_support"
-      ],
+      "required": ["direct", "managed_support"],
       "properties": {
         "direct": {
           "$ref": "#/$defs/legacyComparison"
@@ -70,10 +64,7 @@
     "scopeSummary": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "direct",
-        "managed_support"
-      ],
+      "required": ["direct", "managed_support"],
       "properties": {
         "direct": {
           "$ref": "#/$defs/scopeSummary"
@@ -110,12 +101,7 @@
     "counts": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "total",
-        "outcomes",
-        "primaryEvidenceGaps",
-        "replayConflicts"
-      ],
+      "required": ["total", "outcomes", "primaryEvidenceGaps", "replayConflicts"],
       "properties": {
         "total": {
           "$ref": "#/$defs/count"
@@ -152,13 +138,7 @@
     "scopeSummary": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "namespaces",
-        "total",
-        "outcomes",
-        "primaryEvidenceGaps",
-        "replayConflicts"
-      ],
+      "required": ["namespaces", "total", "outcomes", "primaryEvidenceGaps", "replayConflicts"],
       "properties": {
         "namespaces": {
           "$ref": "#/$defs/count"
@@ -226,11 +206,7 @@
     "publishedRoute": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "id",
-        "publishedTemplate",
-        "modes"
-      ],
+      "required": ["id", "publishedTemplate", "modes"],
       "properties": {
         "id": {
           "type": "string",
@@ -243,10 +219,7 @@
         "modes": {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "direct",
-            "managed_support"
-          ],
+          "required": ["direct", "managed_support"],
           "properties": {
             "direct": {
               "$ref": "#/$defs/routeMode"
@@ -261,10 +234,7 @@
     "discovery": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "id",
-        "modes"
-      ],
+      "required": ["id", "modes"],
       "properties": {
         "id": {
           "type": "string",
@@ -273,10 +243,7 @@
         "modes": {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "direct",
-            "managed_support"
-          ],
+          "required": ["direct", "managed_support"],
           "properties": {
             "direct": {
               "$ref": "#/$defs/routeMode"
@@ -291,10 +258,7 @@
     "routeMode": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "tenantAndFixed",
-        "expandedNamespaces"
-      ],
+      "required": ["tenantAndFixed", "expandedNamespaces"],
       "properties": {
         "tenantAndFixed": {
           "$ref": "#/$defs/counts"
