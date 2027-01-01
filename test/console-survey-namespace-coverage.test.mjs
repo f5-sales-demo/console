@@ -41,3 +41,9 @@ test("rejects extra discovery fields and inaccurate totals", () => {
 	report.routes.push({ id: "discovery-001", modes: report.routes[0].modes, privatePath: "/web/private-fixture" });
 	assert.throws(() => validateSurveyCoverage(report, catalogue), /additionalProperties/);
 });
+
+test("rejects planned seed counts below the visits required by the verified catalogue", () => {
+	const { report, catalogue } = fixture();
+	report.plannedSeedVisits = 1;
+	assert.throws(() => validateSurveyCoverage(report, catalogue), /Planned seed visits omit published routes/);
+});

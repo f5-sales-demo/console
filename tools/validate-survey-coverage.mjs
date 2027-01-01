@@ -24,6 +24,7 @@ export function validateSurveyCoverage(report, catalogueBytes) {
 	const templates = new Map(catalogue.routes.map(({ id, template }) => [id, template]));
 	const seen = new Set();
 	let discoveries = 0;
+	let publishedSeedVisits = 0;
 	for (const route of report.routes) {
 		assert.ok(!seen.has(route.id), "Duplicate route ID");
 		seen.add(route.id);
@@ -42,12 +43,14 @@ export function validateSurveyCoverage(report, catalogueBytes) {
 				assert.equal(tenantAndFixed.total, scoped ? 0 : 1, "Published tenant-wide coverage disagrees");
 				assert.equal(expandedNamespaces.total, scoped ? report.scopeSummary[mode].namespaces : 0,
 					"Published namespace coverage disagrees");
+				publishedSeedVisits += tenantAndFixed.total + expandedNamespaces.total;
 			}
 		}
 	}
 	assert.equal(discoveries, report.abstractedUnmatchedTemplates);
 	assert.ok([...templates.keys()].every(id => seen.has(id)), "Published route is missing from the report");
 	assert.equal(report.recordedScopes, modes.reduce((n, mode) => n + 1 + report.scopeSummary[mode].namespaces, 0));
+	assert.ok(report.plannedSeedVisits >= publishedSeedVisits, "Planned seed visits omit published routes");
 	assert.ok(report.plannedSeedVisits <= modes.reduce((n, mode) => n + report.scopeSummary[mode].total, 0),
 		"Planned seed visits exceed recorded outcomes");
 	for (const mode of modes) {
